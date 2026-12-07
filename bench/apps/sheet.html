@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n=app_name>Hucre</title>
+<link rel="stylesheet" href="common.css">
+<style>
+:root { --accent: #0e7490; --accent-text: #ffffff; --badge: #cffafe; --header: #f8fafc; }
+@media (prefers-color-scheme: dark) { :root { --accent: #22d3ee; --accent-text: #083344; --badge: #164e63; --header: #23272e; } }
+.w70 { width: 70px; } .w110 { width: 110px; } .w100 { width: 100px; }
+.grid { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; background: var(--panel); }
+.shead { height: 24px; flex-shrink: 0; display: flex; border-bottom: 1px solid var(--border); }
+.srows { flex: 1; min-height: 0; overflow: hidden; }
+.srow2 { height: 28px; display: flex; border-bottom: 1px solid var(--border); }
+.corner { width: 44px; flex-shrink: 0; }
+.colhead, .rowhead { border: 0; border-right: 1px solid var(--border); background: var(--header); color: var(--muted); font-size: 12px; display: flex; align-items: center; justify-content: center; min-width: 0; overflow: hidden; }
+.colhead { flex: 1 1 0; height: 100%; }
+.rowhead { width: 44px; flex-shrink: 0; height: 100%; }
+.scell { flex: 1 1 0; min-width: 0; height: 100%; padding: 0 5px; border: 0; border-right: 1px solid var(--border); background: none; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.scell.num { text-align: right; }
+.scell.head { font-weight: 600; background: var(--header); }
+.sbtn.active { background: var(--badge); color: var(--accent); }
+@media (max-width: 700px) {
+  .tabs { height: auto; min-height: 36px; flex-wrap: wrap; padding: 3px 8px; }
+  .statusbar .hide-m { display: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <button class="ibtn show-m" data-icon=menu data-role=button data-deixis-id=sheet_menu data-i18n-attr=aria-label:menu></button>
+    <span class="brand" data-i18n=app_name></span>
+    <h1 class="hide-m" data-i18n=sheet_title></h1>
+    <span class="spacer"></span>
+    <button class="ibtn" data-icon=save data-role=button data-deixis-id=sheet_save data-i18n-attr=aria-label:save></button>
+    <button class="ibtn hide-m" data-icon=clock data-role=button data-deixis-id=sheet_history data-i18n-attr=aria-label:history></button>
+    <button class="ibtn" data-icon=undo data-role=button data-deixis-id=sheet_undo data-i18n-attr=aria-label:undo></button>
+    <button class="ibtn" data-icon=redo data-role=button data-deixis-id=sheet_redo data-i18n-attr=aria-label:redo></button>
+    <button class="ibtn hide-m" data-icon=print data-role=button data-deixis-id=sheet_print data-i18n-attr=aria-label:print></button>
+    <button class="ibtn" data-icon=edit data-role=button data-deixis-id=sheet_comment data-i18n-attr=aria-label:comment></button>
+    <button class="ibtn hide-m" data-icon=link data-role=button data-deixis-id=sheet_copy_link data-i18n-attr=aria-label:copy_link></button>
+    <button class="btn primary" data-role=button data-deixis-id=sheet_share data-i18n=share></button>
+    <button class="ibtn" data-icon=dots data-role=button data-deixis-id=sheet_more data-i18n-attr=aria-label:more></button>
+  </header>
+  <nav class="tabs hide-m" style="display:flex">
+    <button class="tab" data-role=tab data-deixis-id=sheet_ribbon_file data-i18n=ribbon_file></button>
+    <button class="tab active" data-role=tab data-deixis-id=sheet_ribbon_home data-i18n=ribbon_home></button>
+    <button class="tab" data-role=tab data-deixis-id=sheet_ribbon_insert data-i18n=ribbon_insert></button>
+    <button class="tab" data-role=tab data-deixis-id=sheet_ribbon_layout data-i18n=ribbon_layout></button>
+    <button class="tab" data-role=tab data-deixis-id=sheet_ribbon_formulas data-i18n=ribbon_formulas></button>
+    <button class="tab" data-role=tab data-deixis-id=sheet_ribbon_data data-i18n=ribbon_data></button>
+    <button class="tab" data-role=tab data-deixis-id=sheet_ribbon_review data-i18n=ribbon_review></button>
+    <button class="tab" data-role=tab data-deixis-id=sheet_ribbon_view data-i18n=ribbon_view></button>
+  </nav>
+  <div class="toolbar" id="toolbar"></div>
+  <div class="formulabar">
+    <select class="select w100" data-role=combobox data-deixis-id=sheet_name_box data-i18n-attr=aria-label:name_box>
+      <option data-i18n=selection_cell></option><option data-i18n=selection_range></option>
+    </select>
+    <button class="ibtn" data-icon=function data-role=button data-deixis-id=sheet_function data-i18n-attr=aria-label:insert_function></button>
+    <input class="input grow" type=text data-role=textbox data-deixis-id=sheet_formula data-i18n-attr="placeholder:formula_placeholder;aria-label:formula_bar">
+    <button class="ibtn hide-m" data-icon=down data-role=button data-deixis-id=sheet_expand_formula data-i18n-attr=aria-label:expand></button>
+    <button class="ibtn" data-icon=info data-role=button data-deixis-id=sheet_formula_help data-i18n-attr=aria-label:help></button>
+  </div>
+  <div class="grid" id="grid">
+    <div class="shead" id="shead"></div>
+    <div class="srows" id="srows"></div>
+  </div>
+  <div class="sheettabs">
+    <button class="ibtn" data-icon=left data-role=button data-deixis-id=sheet_tab_prev data-i18n-attr=aria-label:prev_sheet></button>
+    <button class="ibtn" data-icon=right data-role=button data-deixis-id=sheet_tab_next data-i18n-attr=aria-label:next_sheet></button>
+    <button class="ibtn" data-icon=list data-role=button data-deixis-id=sheet_all_sheets data-i18n-attr=aria-label:all_sheets></button>
+    <span id="sheets" style="display:flex;gap:2px"></span>
+    <button class="ibtn" data-icon=plus data-role=button data-deixis-id=sheet_add_sheet data-i18n-attr=aria-label:add_sheet></button>
+  </div>
+  <footer class="statusbar">
+    <span class="status-text hide-m" data-i18n=saved_note></span>
+    <span class="spacer"></span>
+    <button class="ibtn hide-m" data-icon=refresh data-role=button data-deixis-id=sheet_sync data-i18n-attr=aria-label:sync></button>
+    <button class="ibtn hide-m" data-icon=keyboard data-role=button data-deixis-id=sheet_shortcuts data-i18n-attr=aria-label:shortcuts></button>
+    <button class="ibtn hide-m" data-icon=moon data-role=button data-deixis-id=sheet_theme data-i18n-attr=aria-label:theme></button>
+    <button class="ibtn" data-icon=fullscreen data-role=button data-deixis-id=sheet_fullscreen data-i18n-attr=aria-label:fullscreen></button>
+    <button class="ibtn" data-icon=zoomout data-role=button data-deixis-id=sheet_zoom_out data-i18n-attr=aria-label:zoom_out></button>
+    <button class="sbtn active" data-role=button data-deixis-id=sheet_zoom_level data-i18n=zoom_level></button>
+    <button class="ibtn" data-icon=zoomin data-role=button data-deixis-id=sheet_zoom_in data-i18n-attr=aria-label:zoom_in></button>
+  </footer>
+</div>
+<script src="common.js"></script>
+<script>
+DEIXIS.start(function (S) {
+  var MOBILE = 1;
+  var TOOLS = [
+    ["paste", "copy"], ["format_painter", "edit"], null,
+    ["bold", "bold"], ["italic", "italic"], ["underline", "underline"], null,
+    ["strike", "strike", MOBILE], ["font_color", "color", MOBILE], ["fill_color", "fill", MOBILE], ["wrap_text", "wrap", MOBILE], null,
+    ["align_left", "alignleft", MOBILE], ["align_center", "aligncenter", MOBILE], ["align_right", "alignright", MOBILE], ["merge_cells", "merge", MOBILE], null,
+    ["currency_format", "currency"], ["percent_format", "percent"], ["number_format", "decup", MOBILE], ["decimals_down", "decdown", MOBILE], ["cell_borders", "borders", MOBILE], null,
+    ["insert_table", "table", MOBILE], ["insert_chart", "chart", MOBILE], ["insert_image", "image", MOBILE], ["insert_link", "link", MOBILE], null,
+    ["sum", "sum", MOBILE], ["clear_format", "clear", MOBILE], ["freeze_rows", "snow", MOBILE], null,
+    ["filter", "filter"], ["sort", "sort", MOBILE], ["find", "search", MOBILE]
+  ];
+  document.getElementById("toolbar").innerHTML =
+    '<select class="select w110" data-role=combobox data-deixis-id=sheet_font data-i18n-attr=aria-label:font><option data-i18n=font_sans></option><option data-i18n=font_serif></option><option data-i18n=font_mono></option></select>' +
+    '<select class="select w70 hide-m" data-role=combobox data-deixis-id=sheet_font_size data-i18n-attr=aria-label:font_size><option>10</option><option>11</option><option selected>12</option><option>14</option></select>' +
+    TOOLS.map(function (tool) {
+      if (!tool) return '<span class="sep hide-m"></span>';
+      return DEIXIS.ibtn("sheet_" + tool[0], S[tool[0]], tool[1], tool[2] ? "hide-m" : "");
+    }).join("");
+  var LETTERS = "ABCDEFGHIJKLMNOPQR";
+  var ROW_W = 44, COL_W = window.innerWidth <= 700 ? 76 : 84, ROW_H = 28, DATA_COLS = 6, DATA_ROWS = 6;
+  var cols = Math.min(16, Math.max(1, Math.floor((document.getElementById("grid").clientWidth - ROW_W + 0.5) / COL_W)));
+  var rows = Math.min(20, DEIXIS.fit(document.getElementById("srows"), ROW_H));
+  document.getElementById("shead").innerHTML = DEIXIS.ibtn("sheet_select_all", S.select_all, "corner", "corner") +
+    LETTERS.slice(0, cols).split("").map(function (letter) {
+      return DEIXIS.tbtn("sheet_col_" + letter, letter, "colhead");
+    }).join("");
+  document.getElementById("srows").innerHTML = Array.apply(null, Array(rows)).map(function (_, r) {
+    var rowNo = r + 1;
+    return '<div class="srow2">' + DEIXIS.tbtn("sheet_row_" + rowNo, rowNo, "rowhead") +
+      LETTERS.slice(0, cols).split("").map(function (letter, c) {
+        var filled = r < DATA_ROWS && c < DATA_COLS;
+        if (!filled) return '<div class="scell"></div>';
+        var head = r === 0 || c === 0, numeric = !head;
+        return '<button class="scell' + (head ? " head" : "") + (numeric ? " num" : "") + '" data-role="cell" data-deixis-id="sheet_cell_' + letter + rowNo + '">' + DEIXIS.esc(S.cells[r * DATA_COLS + c]) + "</button>";
+      }).join("") + "</div>";
+  }).join("");
+  document.getElementById("sheets").innerHTML = S.sheet_names.map(function (name, index) {
+    return DEIXIS.tbtn("sheet_sheet_" + (index + 1), name, "tab" + (index === 0 ? " active" : "") + (index >= 2 ? " hide-m" : ""), "tab");
+  }).join("");
+});
+</script>
+</body>
+</html>

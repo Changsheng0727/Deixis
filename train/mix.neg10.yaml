@@ -1,0 +1,8 @@
+# Q3 arm at 10% negatives. Run with --sampling mix. Positive weights equal record counts, so their shares match
+# the random-sampling arms (a0-base, a0-neg3); negatives weight 4741 = 0.111 x 42,673 positives gives 10% of the
+# first 4,800 samples (about 480 of the 1,200 negatives).
+os_atlas: 10133
+jedi: 17653
+aria_ui: 14610
+agentnet: 277
+negatives: 4741

@@ -1,0 +1,6 @@
+# Games GRPO mix (stage C): named-move clicks on game boards plus refusal negatives.
+# The synth share keeps general screen skill so game training does not erode it.
+deixis_games: 0.70
+deixis_games_neg: 0.12
+deixis_synth2: 0.12
+deixis_synth2_neg: 0.06

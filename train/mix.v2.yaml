@@ -1,0 +1,10 @@
+# 2026-12-05 after a0-base (53.5 vs base 53.8 on the 400-item subset, 22 gained / 23 lost): weight toward
+# desktop and professional-app sources. scalecua and autogui finished on the hub after mix.avail.yaml was made.
+# aria_ui dropped: its instructions often describe a different screenshot (runs/audit-targets/summary.md,
+# teacher agreement 24%).
+os_atlas: 0.5
+jedi: 0.5
+agentnet: 1.0
+scalecua: 2.0
+autogui: 1.0
+click_100k: 0.5

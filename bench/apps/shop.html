@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Markette</title>
+<link rel="stylesheet" href="common.css">
+<style>
+:root { --accent: #047857; --accent-text: #ffffff; --badge: #dcfce7; }
+@media (prefers-color-scheme: dark) { :root { --accent: #10b981; --accent-text: #06231a; --badge: #14532d; } }
+.w160 { width: 160px; }
+.w80 { width: 80px; }
+.w110 { width: 110px; }
+.chips { background: var(--panel); border-bottom: 1px solid var(--border); }
+.cards { flex: 1; min-height: 0; padding: 12px; overflow: hidden; }
+.cardgrid { height: 100%; display: grid; gap: 12px; grid-auto-rows: 174px; }
+.card { min-width: 0; display: flex; flex-direction: column; gap: 6px; padding: 12px; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+.thumb { position: relative; height: 66px; flex-shrink: 0; border-radius: 8px; }
+.t1 { background: linear-gradient(135deg, #93c5fd, #2563eb); }
+.t2 { background: linear-gradient(135deg, #fcd34d, #b45309); }
+.t3 { background: linear-gradient(135deg, #c4b5fd, #6d28d9); }
+.t4 { background: linear-gradient(135deg, #6ee7b7, #047857); }
+.t5 { background: linear-gradient(135deg, #f9a8d4, #be185d); }
+.badge { position: absolute; top: 6px; left: 6px; padding: 2px 8px; border-radius: 6px; background: var(--badge); color: var(--accent); font-size: 11px; font-weight: 700; }
+.name { border: 0; background: none; padding: 0; text-align: left; font-weight: 600; }
+.price { color: var(--muted); }
+.cardrow { display: flex; align-items: center; gap: 6px; margin-top: auto; }
+.add { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; display: block; padding: 0 8px; }
+.salerow { display: flex; align-items: center; gap: 6px; }
+@media (max-width: 700px) {
+  .side { display: none; }
+  .cardgrid { gap: 10px; grid-auto-rows: 176px; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <button class="ibtn show-m" data-icon=menu data-role=button data-deixis-id=shop_menu data-i18n-attr=aria-label:filters></button>
+    <span class="brand hide-m" data-i18n=app_name></span>
+    <input class="input grow" type=search data-role=textbox data-deixis-id=shop_search data-i18n-attr="placeholder:search_placeholder;aria-label:search_placeholder">
+    <button class=btn data-role=button data-deixis-id=shop_cart data-i18n=cart></button>
+    <button class="ibtn" data-icon=heart data-role=button data-deixis-id=shop_wishlist data-i18n-attr=aria-label:wishlist></button>
+    <button class="ibtn" data-icon=user data-role=button data-deixis-id=shop_account data-i18n-attr=aria-label:account></button>
+  </header>
+  <div class="toolbar">
+    <select class="select w160" data-role=combobox data-deixis-id=shop_sort data-i18n-attr=aria-label:sort_by>
+      <option data-i18n=sort_featured></option><option data-i18n=sort_price_asc></option><option data-i18n=sort_price_desc></option><option data-i18n=sort_rating></option>
+    </select>
+    <span class="spacer"></span>
+    <button class="ibtn active" data-icon=grid data-role=button data-deixis-id=shop_view_grid data-i18n-attr=aria-label:view_grid></button>
+    <button class="ibtn" data-icon=list data-role=button data-deixis-id=shop_view_list data-i18n-attr=aria-label:view_list></button>
+    <span class="sep"></span>
+    <button class="ibtn" data-icon=refresh data-role=button data-deixis-id=shop_sync data-i18n-attr=aria-label:sync></button>
+    <button class="ibtn hide-m" data-icon=dots data-role=button data-deixis-id=shop_more data-i18n-attr=aria-label:more></button>
+  </div>
+  <div class="chips">
+    <button class="chip active" data-role=button data-deixis-id=shop_chip_1 data-i18n=chip_1></button>
+    <button class=chip data-role=button data-deixis-id=shop_chip_2 data-i18n=chip_2></button>
+    <button class=chip data-role=button data-deixis-id=shop_chip_3 data-i18n=chip_3></button>
+    <button class=chip data-role=button data-deixis-id=shop_chip_4 data-i18n=chip_4></button>
+  </div>
+  <div class="main">
+    <aside class="side">
+      <div class="sidebar-head"><span data-i18n=categories></span></div>
+      <button class="navlink active" data-role=link data-deixis-id=shop_cat_all data-i18n=cat_all></button>
+      <button class=navlink data-role=link data-deixis-id=shop_cat_audio data-i18n=cat_audio></button>
+      <button class=navlink data-role=link data-deixis-id=shop_cat_home data-i18n=cat_home></button>
+      <button class=navlink data-role=link data-deixis-id=shop_cat_office data-i18n=cat_office></button>
+      <button class=navlink data-role=link data-deixis-id=shop_cat_storage data-i18n=cat_storage></button>
+      <button class=navlink data-role=link data-deixis-id=shop_cat_kitchen data-i18n=cat_kitchen></button>
+      <button class=navlink data-role=link data-deixis-id=shop_cat_travel data-i18n=cat_travel></button>
+      <button class=navlink data-role=link data-deixis-id=shop_cat_accessories data-i18n=cat_accessories></button>
+      <button class=navlink data-role=link data-deixis-id=shop_cat_sale data-i18n=cat_sale></button>
+      <div class="sidebar-head"><span data-i18n=brand></span></div>
+      <label class=checkrow><input type=checkbox class=check data-role=checkbox data-deixis-id=shop_brand_1 data-i18n-attr=aria-label:brand_1><span data-i18n=brand_1></span></label>
+      <label class=checkrow><input type=checkbox class=check data-role=checkbox data-deixis-id=shop_brand_2 data-i18n-attr=aria-label:brand_2><span data-i18n=brand_2></span></label>
+      <label class=checkrow><input type=checkbox class=check data-role=checkbox data-deixis-id=shop_brand_3 data-i18n-attr=aria-label:brand_3><span data-i18n=brand_3></span></label>
+      <label class=checkrow><input type=checkbox class=check data-role=checkbox data-deixis-id=shop_brand_4 data-i18n-attr=aria-label:brand_4><span data-i18n=brand_4></span></label>
+      <div class="sidebar-head"><span data-i18n=rating></span></div>
+      <label class=checkrow><input type=radio name=rating class=check data-role=radio data-deixis-id=shop_rating_4 data-i18n-attr=aria-label:rating_4><span data-i18n=rating_4></span></label>
+      <label class=checkrow><input type=radio name=rating class=check data-role=radio data-deixis-id=shop_rating_3 data-i18n-attr=aria-label:rating_3><span data-i18n=rating_3></span></label>
+      <label class=checkrow><input type=radio name=rating class=check data-role=radio data-deixis-id=shop_rating_2 data-i18n-attr=aria-label:rating_2><span data-i18n=rating_2></span></label>
+      <div class="sidebar-head"><span data-i18n=price></span></div>
+      <div class="checkrow"><input type=range class=range min=0 max=100 data-role=slider data-deixis-id=shop_price_range data-i18n-attr=aria-label:price></div>
+      <button class="btn small" style="margin-top:6px" data-role=button data-deixis-id=shop_clear_filters data-i18n=clear_filters></button>
+    </aside>
+    <section class="content">
+      <div class="cards"><div class="cardgrid" id="cardgrid"></div></div>
+      <div class="pager">
+        <button class="ibtn" data-icon=left data-role=button data-deixis-id=shop_page_prev data-i18n-attr=aria-label:prev_page></button>
+        <span id="pages" style="display:flex;gap:4px"></span>
+        <button class="ibtn" data-icon=right data-role=button data-deixis-id=shop_page_next data-i18n-attr=aria-label:next_page></button>
+        <span class="spacer"></span>
+        <select class="select w80" data-role=combobox data-deixis-id=shop_page_size data-i18n-attr=aria-label:products_per_page><option>12</option><option>24</option><option>48</option></select>
+      </div>
+    </section>
+  </div>
+  <footer class="statusbar">
+    <span class="status-text" id="showing"></span>
+    <span class="spacer"></span>
+    <button class="ibtn" data-icon=up data-role=button data-deixis-id=shop_back_to_top data-i18n-attr=aria-label:back_to_top></button>
+    <button class="ibtn" data-icon=info data-role=button data-deixis-id=shop_help data-i18n-attr=aria-label:help></button>
+    <button class="ibtn" data-icon=moon data-role=button data-deixis-id=shop_theme data-i18n-attr=aria-label:theme></button>
+    <select class="select w110 hide-m" data-role=combobox data-deixis-id=shop_language data-i18n-attr=aria-label:language></select>
+  </footer>
+</div>
+<script src="common.js"></script>
+<script>
+DEIXIS.start(function (S) {
+  var SALE = S.sale_items || [1, 3, 8, 14, 19];
+  var GAP = 12, CARD_H = 174, MIN_W = window.innerWidth <= 700 ? 150 : 230;
+  var grid = document.getElementById("cardgrid");
+  var cols = Math.max(1, Math.floor((grid.clientWidth + GAP) / (MIN_W + GAP)));
+  var rows = Math.max(1, DEIXIS.fit(grid, CARD_H + GAP));
+  grid.style.gridTemplateColumns = "repeat(" + cols + ", minmax(0, 1fr))";
+  var n = Math.min(S.products.length, cols * rows, 20);
+  var html = "";
+  for (var i = 0; i < n; i += 1) {
+    var k = i + 1;
+    html += '<article class="card">' +
+      '<div class="thumb t' + ((i % 5) + 1) + '">' + (SALE.indexOf(k) >= 0 ? '<span class="badge" data-i18n="sale"></span>' : "") + "</div>" +
+      '<button class="name cell" data-role="link" data-deixis-id="shop_product_' + k + '">' + DEIXIS.esc(S.products[i]) + "</button>" +
+      '<div class="salerow"><span class="price cell">' + DEIXIS.esc(S.prices[i]) + "</span></div>" +
+      '<div class="cardrow">' +
+        DEIXIS.tbtn("shop_add_" + k, S.add_to_cart, "btn primary add") +
+        DEIXIS.ibtn("shop_wish_" + k, S.add_to_wishlist, "heart", "hide-m") +
+        DEIXIS.ibtn("shop_view_" + k, S.quick_view, "eye", "hide-m") +
+      "</div></article>";
+  }
+  grid.innerHTML = html;
+  document.getElementById("pages").innerHTML = S.pages.map(function (p, index) {
+    return DEIXIS.tbtn("shop_page_" + p, p, "pagebtn" + (index === 0 ? " active" : ""));
+  }).join("");
+  // The interface languages, the one on screen first, so that one is selected.
+  document.querySelector('[data-deixis-id="shop_language"]').innerHTML = S.languages.map(function (name) {
+    return "<option>" + DEIXIS.esc(name) + "</option>";
+  }).join("");
+  document.getElementById("showing").textContent = S.showing.replace("{to}", n);
+});
+</script>
+</body>
+</html>

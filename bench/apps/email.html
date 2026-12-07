@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lettra</title>
+<link rel="stylesheet" href="common.css">
+<style>
+:root { --accent: #2563eb; --accent-text: #ffffff; --badge: #eef2ff; }
+@media (prefers-color-scheme: dark) { :root { --accent: #3b82f6; --accent-text: #0b1220; --badge: #26324a; } }
+.thbtn { height: 24px; padding: 0 4px; border: 0; border-radius: 4px; background: none; color: inherit; display: inline-flex; align-items: center; gap: 4px; }
+.thbtn svg { width: 12px; height: 12px; }
+.from { flex: 0 0 180px; } .subject { flex: 1 1 0; } .time { flex: 0 0 48px; color: var(--muted); font-size: 12px; }
+.acts { flex: 0 0 90px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex-shrink: 0; visibility: hidden; }
+.unread .dot { visibility: visible; } .unread .from, .unread .subject { font-weight: 700; }
+.w80 { width: 80px; }
+@media (max-width: 700px) {
+  .main { flex-direction: column; }
+  .side { width: auto; flex-direction: row; flex-wrap: wrap; gap: 4px; padding: 6px 8px; border-right: 0; border-bottom: 1px solid var(--border); }
+  .navlink { height: 28px; padding: 0 10px; border: 1px solid var(--border); }
+  .labels { display: none; }
+  .from { flex-basis: 96px; } .acts { flex-basis: 60px; }
+  .tabs { flex-wrap: wrap; height: auto; min-height: 36px; padding: 3px 8px; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <button class="ibtn show-m" data-icon=menu data-role=button data-deixis-id=email_menu data-i18n-attr=aria-label:menu></button>
+    <span class="brand hide-m" data-i18n=app_name></span>
+    <input class="input grow" type=search data-role=textbox data-deixis-id=email_search data-i18n-attr="placeholder:search_placeholder;aria-label:search_placeholder">
+    <button class="btn primary" data-role=button data-deixis-id=email_compose data-i18n=compose></button>
+    <button class="ibtn" data-icon=refresh data-role=button data-deixis-id=email_refresh data-i18n-attr=aria-label:refresh></button>
+    <button class="ibtn hide-m" data-icon=gear data-role=button data-deixis-id=email_settings data-i18n-attr=aria-label:settings></button>
+    <button class="ibtn" data-icon=bell data-role=button data-deixis-id=email_notifications data-i18n-attr=aria-label:notifications></button>
+    <button class="ibtn hide-m" data-icon=user data-role=button data-deixis-id=email_account data-i18n-attr=aria-label:account></button>
+  </header>
+  <nav class="tabs">
+    <button class="tab active" data-role=tab data-deixis-id=email_tab_all data-i18n=tab_all></button>
+    <button class="tab" data-role=tab data-deixis-id=email_tab_unread data-i18n=tab_unread></button>
+    <button class="tab" data-role=tab data-deixis-id=email_tab_starred data-i18n=tab_starred></button>
+    <button class="tab" data-role=tab data-deixis-id=email_tab_flagged data-i18n=tab_flagged></button>
+  </nav>
+  <div class="main">
+    <aside class="side">
+      <button class="navlink active" data-role=link data-deixis-id=email_folder_inbox><span data-i18n=folder_inbox></span><span class="count" data-i18n=folder_inbox_count></span></button>
+      <button class=navlink data-role=link data-deixis-id=email_folder_starred><span data-i18n=folder_starred></span></button>
+      <button class=navlink data-role=link data-deixis-id=email_folder_sent><span data-i18n=folder_sent></span></button>
+      <button class=navlink data-role=link data-deixis-id=email_folder_drafts><span data-i18n=folder_drafts></span><span class="count" data-i18n=folder_drafts_count></span></button>
+      <button class=navlink data-role=link data-deixis-id=email_folder_archive><span data-i18n=folder_archive></span></button>
+      <button class=navlink data-role=link data-deixis-id=email_folder_spam><span data-i18n=folder_spam></span></button>
+      <button class=navlink data-role=link data-deixis-id=email_folder_trash><span data-i18n=folder_trash></span></button>
+      <div class="labels">
+        <div class="sidebar-head"><span class="spacer" data-i18n=labels></span><button class="ibtn" data-icon=plus data-role=button data-deixis-id=email_new_label data-i18n-attr=aria-label:new_label></button></div>
+        <button class=navlink data-role=button data-deixis-id=email_label_1><span class="sw" style="background:#2563eb"></span><span data-i18n=label_1></span></button>
+        <button class=navlink data-role=button data-deixis-id=email_label_2><span class="sw" style="background:#16a34a"></span><span data-i18n=label_2></span></button>
+        <button class=navlink data-role=button data-deixis-id=email_label_3><span class="sw" style="background:#d97706"></span><span data-i18n=label_3></span></button>
+        <button class=navlink data-role=button data-deixis-id=email_label_4><span class="sw" style="background:#7c3aed"></span><span data-i18n=label_4></span></button>
+        <button class=navlink data-role=button data-deixis-id=email_label_5><span class="sw" style="background:#db2777"></span><span data-i18n=label_5></span></button>
+      </div>
+    </aside>
+    <section class="content">
+      <div class="toolbar">
+        <input type=checkbox class=check data-role=checkbox data-deixis-id=email_select_all data-i18n-attr=aria-label:select_all>
+        <select class="select grow" style="max-width:180px" data-role=combobox data-deixis-id=email_filter data-i18n-attr=aria-label:filter_label>
+          <option data-i18n=filter_all></option><option data-i18n=filter_unread></option><option data-i18n=filter_attachments></option><option data-i18n=filter_followed></option>
+        </select>
+        <button class="ibtn" data-icon=sort data-role=button data-deixis-id=email_sort data-i18n-attr=aria-label:sort_label></button>
+        <span class="sep"></span>
+        <button class="ibtn" data-icon=check data-role=button data-deixis-id=email_mark_read data-i18n-attr=aria-label:mark_read></button>
+        <button class="ibtn" data-icon=archive data-role=button data-deixis-id=email_archive data-i18n-attr=aria-label:archive></button>
+        <button class="ibtn" data-icon=alert data-role=button data-deixis-id=email_spam data-i18n-attr=aria-label:spam_action></button>
+        <button class="ibtn" data-icon=trash data-role=button data-deixis-id=email_delete data-i18n-attr=aria-label:delete></button>
+        <button class="ibtn hide-m" data-icon=clock data-role=button data-deixis-id=email_snooze data-i18n-attr=aria-label:snooze></button>
+        <button class="ibtn hide-m" data-icon=move data-role=button data-deixis-id=email_move data-i18n-attr=aria-label:move_to></button>
+        <button class="ibtn" data-icon=dots data-role=button data-deixis-id=email_more data-i18n-attr=aria-label:more></button>
+      </div>
+      <div class="thead">
+        <span class="cell from"><button class="thbtn" data-role=button data-deixis-id=email_sort_from data-i18n=col_from></button></span>
+        <span class="cell subject"><button class="thbtn" data-role=button data-deixis-id=email_sort_subject data-i18n=col_subject></button></span>
+        <span class="cell time"></span><span class="acts"></span>
+      </div>
+      <div class="tbody" id="mailbody"></div>
+      <div class="pager">
+        <button class="ibtn" data-icon=first data-role=button data-deixis-id=email_page_first data-i18n-attr=aria-label:first_page></button>
+        <button class="ibtn" data-icon=left data-role=button data-deixis-id=email_page_prev data-i18n-attr=aria-label:prev_page></button>
+        <span id="pages" style="display:flex;gap:4px"></span>
+        <button class="ibtn" data-icon=right data-role=button data-deixis-id=email_page_next data-i18n-attr=aria-label:next_page></button>
+        <button class="ibtn" data-icon=last data-role=button data-deixis-id=email_page_last data-i18n-attr=aria-label:last_page></button>
+        <span class="spacer"></span>
+        <select class="select w80" data-role=combobox data-deixis-id=email_page_size data-i18n-attr=aria-label:rows_per_page><option>10</option><option>25</option><option>50</option></select>
+      </div>
+    </section>
+  </div>
+  <footer class="statusbar">
+    <span class="status-text" id="showing"></span>
+    <span class="spacer"></span>
+    <button class="ibtn" data-icon=refresh data-role=button data-deixis-id=email_sync data-i18n-attr=aria-label:sync></button>
+    <button class="ibtn" data-icon=rows data-role=button data-deixis-id=email_density_comfortable data-i18n-attr=aria-label:density_comfortable></button>
+    <button class="ibtn" data-icon=list data-role=button data-deixis-id=email_density_compact data-i18n-attr=aria-label:density_compact></button>
+    <button class="ibtn" data-icon=keyboard data-role=button data-deixis-id=email_shortcuts data-i18n-attr=aria-label:shortcuts></button>
+    <button class="ibtn" data-icon=moon data-role=button data-deixis-id=email_theme data-i18n-attr=aria-label:theme></button>
+  </footer>
+</div>
+<script src="common.js"></script>
+<script>
+DEIXIS.start(function (S) {
+  var UNREAD = S.mail_unread || [1, 2, 5, 8, 13, 21];
+  var body = document.getElementById("mailbody");
+  var n = Math.min(S.mail_from.length, Math.floor(body.clientHeight / 34) + (S.mail_extra || 0));
+  var html = "";
+  for (var i = 0; i < n; i += 1) {
+    var k = i + 1;
+    html += '<div class="row' + (UNREAD.indexOf(k) >= 0 ? " unread" : "") + '" tabindex="0" data-role="row" data-deixis-id="email_row_' + k + '">' +
+      '<span class="dot" aria-hidden="true"></span>' +
+      '<span class="cell from">' + DEIXIS.esc(S.mail_from[i]) + "</span>" +
+      '<span class="cell subject">' + DEIXIS.esc(S.mail_subject[i]) + "</span>" +
+      '<span class="cell time">' + S.mail_time[i] + "</span>" +
+      '<span class="acts">' +
+        DEIXIS.ibtn("email_star_" + k, S.star_label, "star") +
+        DEIXIS.ibtn("email_archive_" + k, S.archive, "archive", "hide-m") +
+        DEIXIS.ibtn("email_delete_" + k, S.delete, "trash") +
+      "</span></div>";
+  }
+  body.innerHTML = html;
+  document.getElementById("pages").innerHTML = S.pages.map(function (p, index) {
+    return DEIXIS.tbtn("email_page_" + p, p, "pagebtn" + (index === 0 ? " active" : ""));
+  }).join("");
+  document.getElementById("showing").textContent = S.showing.replace("{to}", n);
+});
+</script>
+</body>
+</html>

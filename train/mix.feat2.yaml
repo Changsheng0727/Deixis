@@ -1,0 +1,10 @@
+# Feature arm v2 (2026-12-06): about half synthetic (en/tr/de click, box, drag, not_found), drags from gui_drag,
+# public click replay. Use with --sampling mix --prompt-mode refusal and the 06n split fix.
+deixis_synth: 3.0
+deixis_synth_neg: 0.6
+gui_drag: 0.8
+groundcua: 0.6
+os_atlas: 0.4
+jedi: 0.4
+autogui: 0.3
+negatives: 0.2

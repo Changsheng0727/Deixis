@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panello</title>
+<link rel="stylesheet" href="common.css">
+<style>
+:root { --accent: #7c3aed; --accent-text: #ffffff; --badge: #f3e8ff; --danger: #dc2626; }
+@media (prefers-color-scheme: dark) { :root { --accent: #8b5cf6; --accent-text: #170f2b; --badge: #3b2a66; --danger: #f87171; } }
+.w200 { width: 200px; }
+.cols-content { padding: 8px; }
+.cols { flex: 1; min-height: 0; display: flex; gap: 8px; }
+.col { flex: 1 1 0; min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
+.section { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+.sechead { height: 32px; flex-shrink: 0; display: flex; align-items: center; gap: 4px; padding: 0 8px 0 12px; font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; white-space: nowrap; }
+.secbody { flex: 1; min-height: 0; overflow: hidden; }
+.srow { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 8px 0 12px; border-top: 1px solid var(--border); white-space: nowrap; }
+.srow .cell { flex: 1 1 0; }
+.switch { position: relative; width: 40px; height: 22px; padding: 0; border-radius: 11px; border: 1px solid var(--border); background: var(--border); flex-shrink: 0; }
+.switch .knob { position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--panel); }
+.switch.on { background: var(--accent); border-color: var(--accent); }
+.switch.on .knob { left: 20px; }
+@media (max-width: 700px) {
+  .side { display: none; }
+  .cols { flex-direction: column; }
+  .range { width: 90px; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <button class="ibtn" data-icon=left data-role=button data-deixis-id=settings_back data-i18n-attr=aria-label:back></button>
+    <span class="brand" data-i18n=app_name></span>
+    <h1 data-i18n=title></h1>
+    <span class="spacer"></span>
+    <input class="input w200 hide-m" type=search data-role=textbox data-deixis-id=settings_search data-i18n-attr="placeholder:search_placeholder;aria-label:search_placeholder">
+    <button class="ibtn" data-icon=info data-role=button data-deixis-id=settings_help data-i18n-attr=aria-label:help></button>
+    <button class="ibtn hide-m" data-icon=edit data-role=button data-deixis-id=settings_feedback data-i18n-attr=aria-label:feedback></button>
+    <button class="ibtn" data-icon=dots data-role=button data-deixis-id=settings_more data-i18n-attr=aria-label:more></button>
+  </header>
+  <div class="main">
+    <aside class="side">
+      <input class="input" type=search data-role=textbox data-deixis-id=settings_filter data-i18n-attr="placeholder:filter_placeholder;aria-label:filter_placeholder">
+      <div class="scroller" id="nav"></div>
+    </aside>
+    <section class="content cols-content"><div class="cols" id="cols"></div></section>
+  </div>
+  <footer class="statusbar">
+    <span class="status-text" data-i18n=version></span>
+    <span class="spacer"></span>
+    <button class="ibtn" data-icon=refresh data-role=button data-deixis-id=settings_sync data-i18n-attr=aria-label:sync></button>
+    <button class="ibtn" data-icon=keyboard data-role=button data-deixis-id=settings_shortcuts data-i18n-attr=aria-label:shortcuts></button>
+    <button class="ibtn" data-icon=moon data-role=button data-deixis-id=settings_theme data-i18n-attr=aria-label:theme></button>
+    <button class="btn danger small" data-role=button data-deixis-id=settings_reset data-i18n=reset></button>
+  </footer>
+</div>
+<script src="common.js"></script>
+<script>
+DEIXIS.start(function (S) {
+  var NAV = ["general", "network", "display", "sound", "notifications", "privacy", "accounts", "storage", "battery", "apps", "language", "accessibility", "updates", "about"];
+  document.getElementById("nav").innerHTML = NAV.map(function (key, index) {
+    return DEIXIS.tbtn("settings_nav_" + key, S["nav_" + key], "navlink" + (index === 0 ? " active" : ""), "link");
+  }).join("");
+  var SECTIONS = [
+    ["network", [["wifi", "switch", 1], ["bluetooth", "switch", 0], ["airplane", "switch", 0], ["mobile_data", "switch", 1], ["data_saver", "switch", 0], ["vpn", "switch", 0], ["hotspot", "switch", 0]]],
+    ["display", [["dark_mode", "switch", 0], ["night_light", "switch", 1], ["brightness", "slider"], ["font_size", "select"], ["sleep", "select"], ["auto_rotate", "switch", 0], ["screen_zoom", "slider"]]],
+    ["sound", [["media_volume", "slider"], ["ring_volume", "slider"], ["do_not_disturb", "switch", 0], ["silent_mode", "switch", 0], ["vibrate", "switch", 1], ["touch_sounds", "switch", 0], ["dock_audio", "switch", 0]]],
+    ["notifications", [["notifications", "switch", 1], ["lock_screen", "select"], ["badges", "switch", 1], ["banners", "switch", 0], ["sound_alerts", "switch", 1], ["digest", "switch", 0], ["missed_calls", "switch", 1]]],
+    ["general", [["language", "select"], ["region", "select"], ["backups", "switch", 1], ["auto_update", "switch", 1], ["analytics", "switch", 0], ["restore", "switch", 0], ["storage_saving", "switch", 0]]],
+    ["privacy", [["location", "switch", 1], ["camera_access", "switch", 1], ["microphone_access", "switch", 0], ["contacts_access", "switch", 1], ["usage_data", "switch", 0], ["ad_personalization", "switch", 0], ["clipboard", "switch", 1]]]
+  ];
+  function row(key, type, state) {
+    var id = "settings_" + key, label = S[key];
+    var states = S.control_states || {};
+    var control;
+    if (type === "switch") {
+      var on = states[key] !== undefined ? !!states[key] : !!state;
+      control = '<button class="switch' + (on ? " on" : "") + '" type="button" role="switch" aria-checked="' + (on ? "true" : "false") + '" data-role="switch" data-deixis-id="' + id + '" aria-label="' + DEIXIS.esc(label) + '"><span class="knob"></span></button>';
+    } else if (type === "slider") {
+      var value = states[key] !== undefined ? states[key] : 60;
+      control = '<input class="range" type="range" min="0" max="100" value="' + value + '" data-role="slider" data-deixis-id="' + id + '" aria-label="' + DEIXIS.esc(label) + '">';
+    } else {
+      control = '<select class="select" style="max-width:130px" data-role="combobox" data-deixis-id="' + id + '" aria-label="' + DEIXIS.esc(label) + '">' +
+        S[key + "_options"].map(function (option) { return "<option>" + DEIXIS.esc(option) + "</option>"; }).join("") + "</select>";
+    }
+    return '<div class="srow"><span class="cell">' + DEIXIS.esc(label) + "</span>" + control +
+      DEIXIS.ibtn(id + "_info", S.info_label.replace("{name}", label), "info") + "</div>";
+  }
+  var cols = document.getElementById("cols");
+  cols.innerHTML = [0, 1].map(function (c) {
+    return '<div class="col">' + SECTIONS.filter(function (section, index) { return index % 2 === c; }).map(function (section) {
+      return '<div class="section"><div class="sechead"><span class="cell">' + DEIXIS.esc(S["sec_" + section[0]]) + "</span>" +
+        DEIXIS.ibtn("settings_" + section[0] + "_toggle", S.collapse_section, "down") +
+        '</div><div class="secbody" data-sec="' + section[0] + '"></div></div>';
+    }).join("") + "</div>";
+  }).join("");
+  document.querySelectorAll(".secbody").forEach(function (body) {
+    var items = SECTIONS.filter(function (section) { return section[0] === body.dataset.sec; })[0][1];
+    var n = Math.min(items.length, DEIXIS.fit(body, 40));
+    body.innerHTML = items.slice(0, n).map(function (item) { return row(item[0], item[1], item[2]); }).join("");
+  });
+});
+</script>
+</body>
+</html>

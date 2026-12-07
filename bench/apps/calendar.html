@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zaman</title>
+<link rel="stylesheet" href="common.css">
+<style>
+:root { --accent: #dc2626; --accent-text: #ffffff; --badge: #fee2e2; --today: #fee2e2; }
+@media (prefers-color-scheme: dark) { :root { --accent: #ef4444; --accent-text: #2b0a0a; --badge: #4a1d1d; --today: #4a1d1d; } }
+.weekdays { height: 24px; flex-shrink: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); background: var(--panel); border-bottom: 1px solid var(--border); color: var(--muted); font-size: 11px; font-weight: 700; text-transform: uppercase; }
+.weekdays span { display: flex; align-items: center; justify-content: center; }
+.month { flex: 1; min-height: 0; display: grid; grid-template-rows: repeat(5, minmax(0, 1fr)); background: var(--border); gap: 1px; }
+.week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); min-height: 0; gap: 1px; }
+.day { position: relative; min-width: 0; min-height: 0; background: var(--panel); padding: 2px 4px; display: flex; flex-direction: column; gap: 2px; overflow: hidden; white-space: nowrap; }
+.day .num { flex-shrink: 0; font-size: 12px; line-height: 18px; }
+.day.today { background: var(--today); color: var(--accent); font-weight: 700; }
+.evchip { flex-shrink: 0; height: 18px; padding: 0 4px; border-radius: 4px; background: var(--badge); color: var(--accent); font-size: 11px; line-height: 18px; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+.arow { display: flex; align-items: center; gap: 6px; height: 36px; padding: 0 4px; border-bottom: 1px solid var(--border); white-space: nowrap; flex-shrink: 0; }
+.arow .time { flex: 0 0 40px; color: var(--muted); font-size: 12px; }
+.arow .ev { flex: 1 1 0; min-width: 0; border: 0; background: none; padding: 0; text-align: left; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.arow .acts { flex: 0 0 90px; }
+@media (max-width: 700px) {
+  .main { flex-direction: column; }
+  .side:not(.right) { display: none; }
+  .side.right { width: auto; height: 230px; flex-shrink: 0; border-left: 0; border-top: 1px solid var(--border); }
+  .topbar { gap: 4px; }
+  .tabs { height: auto; min-height: 36px; flex-wrap: wrap; padding: 3px 8px; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <button class="ibtn show-m" data-icon=menu data-role=button data-deixis-id=calendar_menu data-i18n-attr=aria-label:menu></button>
+    <span class="brand hide-m" data-i18n=app_name></span>
+    <button class="ibtn" data-icon=left data-role=button data-deixis-id=calendar_prev data-i18n-attr=aria-label:prev_month></button>
+    <h1 data-i18n=month_title></h1>
+    <button class="ibtn" data-icon=right data-role=button data-deixis-id=calendar_next data-i18n-attr=aria-label:next_month></button>
+    <button class="btn hide-m" data-role=button data-deixis-id=calendar_today data-i18n=today></button>
+    <span class="spacer"></span>
+    <button class="btn primary" data-role=button data-deixis-id=calendar_new data-i18n=new_event></button>
+    <button class="ibtn hide-m" data-icon=search data-role=button data-deixis-id=calendar_search_icon data-i18n-attr=aria-label:search></button>
+    <button class="ibtn hide-m" data-icon=print data-role=button data-deixis-id=calendar_print data-i18n-attr=aria-label:print></button>
+    <button class="ibtn hide-m" data-icon=share data-role=button data-deixis-id=calendar_share data-i18n-attr=aria-label:share></button>
+    <button class="ibtn hide-m" data-icon=gear data-role=button data-deixis-id=calendar_settings data-i18n-attr=aria-label:settings></button>
+    <button class="ibtn hide-m" data-icon=bell data-role=button data-deixis-id=calendar_reminders data-i18n-attr=aria-label:reminders></button>
+    <button class="ibtn hide-m" data-icon=dots data-role=button data-deixis-id=calendar_more data-i18n-attr=aria-label:more></button>
+  </header>
+  <nav class="tabs">
+    <button class="tab" data-role=tab data-deixis-id=calendar_view_day data-i18n=view_day></button>
+    <button class="tab" data-role=tab data-deixis-id=calendar_view_week data-i18n=view_week></button>
+    <button class="tab active" data-role=tab data-deixis-id=calendar_view_month data-i18n=view_month></button>
+    <button class="tab" data-role=tab data-deixis-id=calendar_view_year data-i18n=view_year></button>
+    <button class="tab" data-role=tab data-deixis-id=calendar_view_schedule data-i18n=view_schedule></button>
+  </nav>
+  <div class="main">
+    <aside class="side">
+      <input class="input" type=search data-role=textbox data-deixis-id=calendar_search data-i18n-attr="placeholder:search_placeholder;aria-label:search_placeholder">
+      <div class="sidebar-head"><span data-i18n=my_calendars></span><span class="spacer"></span><button class="ibtn" data-icon=plus data-role=button data-deixis-id=calendar_add_calendar data-i18n-attr=aria-label:add_calendar></button></div>
+      <div id="callist" style="display:contents"></div>
+    </aside>
+    <section class="content">
+      <div class="weekdays">
+        <span data-i18n=wd_mon></span><span data-i18n=wd_tue></span><span data-i18n=wd_wed></span><span data-i18n=wd_thu></span><span data-i18n=wd_fri></span><span data-i18n=wd_sat></span><span data-i18n=wd_sun></span>
+      </div>
+      <div class="month" id="month"></div>
+    </section>
+    <aside class="side right">
+      <div class="sidebar-head"><span data-i18n=agenda_title></span><span class="spacer"></span>
+        <button class="ibtn" data-icon=left data-role=button data-deixis-id=calendar_agenda_prev data-i18n-attr=aria-label:prev_day></button>
+        <button class="ibtn" data-icon=right data-role=button data-deixis-id=calendar_agenda_next data-i18n-attr=aria-label:next_day></button>
+        <button class="ibtn" data-icon=refresh data-role=button data-deixis-id=calendar_refresh data-i18n-attr=aria-label:refresh></button>
+      </div>
+      <div class="scroller" id="agenda"></div>
+    </aside>
+  </div>
+  <footer class="statusbar">
+    <span class="status-text" data-i18n=sync_note></span>
+    <span class="spacer"></span>
+    <button class="ibtn" data-icon=refresh data-role=button data-deixis-id=calendar_sync data-i18n-attr=aria-label:sync></button>
+    <button class="ibtn" data-icon=zoomin data-role=button data-deixis-id=calendar_zoom_in data-i18n-attr=aria-label:zoom_in></button>
+    <button class="ibtn" data-icon=zoomout data-role=button data-deixis-id=calendar_zoom_out data-i18n-attr=aria-label:zoom_out></button>
+    <button class="ibtn hide-m" data-icon=keyboard data-role=button data-deixis-id=calendar_shortcuts data-i18n-attr=aria-label:shortcuts></button>
+    <button class="ibtn hide-m" data-icon=info data-role=button data-deixis-id=calendar_help data-i18n-attr=aria-label:help></button>
+    <button class="ibtn" data-icon=moon data-role=button data-deixis-id=calendar_theme data-i18n-attr=aria-label:theme></button>
+  </footer>
+</div>
+<script src="common.js"></script>
+<script>
+DEIXIS.start(function (S) {
+  var COLORS = ["#2563eb", "#16a34a", "#d97706", "#7c3aed", "#db2777", "#0891b2"];
+  var CALS = ["cal_1", "cal_2", "cal_3", "cal_4", "cal_5", "cal_6"];
+  document.getElementById("callist").innerHTML = CALS.map(function (key, index) {
+    var k = index + 1;
+    return '<div class="checkrow"><input type=checkbox class=check checked data-role=checkbox data-deixis-id="calendar_cal_' + k + '" aria-label="' + DEIXIS.esc(S[key]) + '">' +
+      '<span class="sw" style="background:' + COLORS[index] + '"></span><span class="cell" style="flex:1 1 0">' + DEIXIS.esc(S[key]) + "</span>" +
+      DEIXIS.ibtn("calendar_cal_more_" + k, S[key] + ": " + S.more, "dots") + "</div>";
+  }).join("");
+  var month = document.getElementById("month");
+  var offset = (new Date(2026, 11, 1).getDay() + 6) % 7;
+  var html = '<div class="week">', col = offset;
+  for (var pad = 0; pad < offset; pad += 1) html += '<div class="day"></div>';
+  S.days.forEach(function (label, index) {
+    var k = index + 1;
+    html += '<div class="day' + (k === (S.today_day || 4) ? " today" : "") + '" tabindex="0" data-role="button" data-deixis-id="calendar_day_' + k + '"><span class="num">' + label + '</span><span class="chipsis" data-day="' + k + '" style="flex:1 1 0;display:flex;flex-direction:column;gap:2px;min-height:0;overflow:hidden"></span></div>';
+    col += 1;
+    if (col % 7 === 0 && k < S.days.length) html += '</div><div class="week">';
+  });
+  month.innerHTML = html + "</div>";
+  var byDay = {};
+  S.events_day.forEach(function (day, index) { (byDay[day] = byDay[day] || []).push(index); });
+  month.querySelectorAll(".chipsis").forEach(function (slot) {
+    var cap = Math.min(2, Math.floor((slot.clientHeight + 0.5) / 20));
+    var indexes = byDay[slot.dataset.day] || [];
+    slot.innerHTML = indexes.slice(0, cap).map(function (index) {
+      return '<div class="evchip" tabindex="0" data-role="link" data-deixis-id="calendar_event_' + (index + 1) + '">' + S.events_time[index] + " " + DEIXIS.esc(S.events_title[index]) + "</div>";
+    }).join("");
+  });
+  var agenda = document.getElementById("agenda");
+  var n = Math.min(S.events_title.length, DEIXIS.fit(agenda, 36));
+  agenda.innerHTML = S.events_title.slice(0, n).map(function (title, index) {
+    var k = index + 1;
+    return '<div class="arow"><span class="time">' + S.events_time[index] + "</span>" +
+      '<button class="ev" data-role="link" data-deixis-id="calendar_event_link_' + k + '">' + DEIXIS.esc(title) + "</button>" +
+      '<span class="acts">' +
+        DEIXIS.ibtn("calendar_join_" + k, S.join, "video", "hide-m") +
+        DEIXIS.ibtn("calendar_edit_" + k, S.edit, "edit") +
+        DEIXIS.ibtn("calendar_delete_" + k, S.delete, "trash") +
+      "</span></div>";
+  }).join("");
+});
+</script>
+</body>
+</html>

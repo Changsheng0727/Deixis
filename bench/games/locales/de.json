@@ -1,0 +1,55 @@
+{
+  "fourrow": {
+    "game_name": "Fourfall",
+    "rules": "Lass eine Scheibe in eine Spalte fallen. Vier in einer Linie gewinnen.",
+    "to_move": "Am Zug: {player}",
+    "player_1": "Rot",
+    "player_2": "Gelb",
+    "wins": "{player} gewinnt",
+    "draw": "Unentschieden",
+    "moves": "Züge: {n}",
+    "drop_col": "Scheibe in Spalte {col} fallen lassen",
+    "cell": "Spalte {col} Reihe {row}"
+  },
+  "sticks": {
+    "game_name": "Stickrows",
+    "rules": "Klick einen Stab, um ihn und alle Stäbe rechts davon zu nehmen. Wer den letzten Stab nimmt, gewinnt.",
+    "to_move": "Am Zug: {player}",
+    "player_1": "Spieler 1",
+    "player_2": "Spieler 2",
+    "wins": "{player} gewinnt",
+    "draw": "Unentschieden",
+    "moves": "Züge: {n}",
+    "row_label": "Reihe {row}",
+    "row": "Reihe {row}",
+    "stick": "Stab {stick} in Reihe {row}",
+    "left": "{n} übrig"
+  },
+  "three": {
+    "game_name": "Threefold",
+    "rules": "Setze dein Zeichen auf das Feld. Drei in einer Reihe gewinnen.",
+    "to_move": "Am Zug: {player}",
+    "player_1": "X",
+    "player_2": "O",
+    "wins": "{player} gewinnt",
+    "draw": "Unentschieden",
+    "moves": "Züge: {n}",
+    "cell": "Reihe {row} Spalte {col}"
+  },
+  "mines": {
+    "game_name": "Minefield",
+    "rules": "Decke Felder auf, ohne eine Mine zu treffen. Eine Zahl zählt die Minen daneben.",
+    "status_play": "Läuft",
+    "status_won": "Feld geräumt",
+    "status_lost": "Mine getroffen",
+    "moves": "Züge: {n}",
+    "mines_left": "Minen übrig: {n}",
+    "timer": "Zeit: {t}",
+    "restart": "Neues Spiel",
+    "row": "Reihe {row}",
+    "cell_covered": "Reihe {row} Spalte {col}, verdeckt",
+    "cell_flag": "Reihe {row} Spalte {col}, markiert",
+    "cell_open": "Reihe {row} Spalte {col}, {n}",
+    "cell_clear": "Reihe {row} Spalte {col}, frei"
+  }
+}

@@ -1,0 +1,6 @@
+# Games supervised stage: gap-weighted named-move clicks, element boxes and refusals (set 2 only; set 1 has the v1 labels); synth keeps screen skill.
+deixis_games2: 0.63
+deixis_games2_box: 0.12
+deixis_games2_neg: 0.10
+deixis_synth2: 0.10
+deixis_synth2_neg: 0.05

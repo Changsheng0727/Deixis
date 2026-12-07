@@ -1,0 +1,91 @@
+#!/usr/bin/env python3
+"""Re-score a harness out.jsonl on the games play items.
+
+A play item (out/items-play.jsonl) is correct when the predicted point lands
+inside any of its `targets` boxes (the solver's optimal moves). A refusal is
+wrong: every play position has at least one best move. Missing predictions
+count as wrong. Prints accuracy overall and per game and language.
+
+Prediction format is the harness one (see bench/score.py): each line carries
+``id``, ``raw_answer`` and ``prediction_normalized`` (the click point on the
+0-1000 grid, or null); a refusal is a ``not_found`` field or a
+``{"not_found": true}`` raw answer.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+from typing import Any, Sequence
+
+BASE_DIR = Path(__file__).resolve().parent
+sys.path.insert(0, str(BASE_DIR.parent))
+
+import render  # noqa: E402
+import score as bench_score  # noqa: E402
+
+
+def score_play(
+    items: list[dict[str, Any]], preds: dict[str, dict[str, Any]]
+) -> dict[str, Any]:
+    results = []
+    for item in items:
+        pred = preds.get(str(item["id"]))
+        refused = bench_score.pred_refused(pred) if pred is not None else False
+        point = bench_score.pred_point(pred) if pred is not None else None
+        correct = not refused and any(
+            bench_score.hit(point, box, item["image_size"]) for box in item["targets"]
+        )
+        results.append(
+            {
+                "id": str(item["id"]),
+                "game": item["app"],
+                "lang": item["lang"],
+                "correct": bool(correct),
+                "refused": refused,
+                "missing": pred is None,
+            }
+        )
+
+    def block(rows: list[dict[str, Any]]) -> dict[str, Any]:
+        count = len(rows)
+        correct = sum(1 for row in rows if row["correct"])
+        return {
+            "correct": correct,
+            "item_count": count,
+            "accuracy": correct / count if count else None,
+            "accuracy_percent": round(100 * correct / count, 1) if count else None,
+            "refusals": sum(1 for row in rows if row["refused"]),
+            "missing": sum(1 for row in rows if row["missing"]),
+        }
+
+    report = {"overall": block(results)}
+    for field in ("game", "lang"):
+        grouped: dict[str, list[dict[str, Any]]] = {}
+        for row in results:
+            grouped.setdefault(row[field], []).append(row)
+        report[f"by_{field}"] = {value: block(grouped[value]) for value in sorted(grouped)}
+    return report
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--items", type=Path, default=BASE_DIR / "out" / "items-play.jsonl")
+    parser.add_argument("--pred", type=Path, required=True, help="harness out.jsonl")
+    parser.add_argument("--out", type=Path, default=None, help="write the report here")
+    args = parser.parse_args(argv)
+
+    items = render.read_jsonl(args.items)
+    preds = {str(pred["id"]): pred for pred in render.read_jsonl(args.pred)}
+    report = score_play(items, preds)
+    text = json.dumps(report, ensure_ascii=False, indent=2)
+    if args.out is not None:
+        args.out.write_text(text + "\n", encoding="utf-8")
+    print(text)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

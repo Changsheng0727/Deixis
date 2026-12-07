@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n=game_name>Stickrows</title>
+<link rel="stylesheet" href="../apps/common.css">
+<link rel="stylesheet" href="games.css">
+<style>
+:root {
+  --stickh: min(13vh, 140px);
+  --win: #22c55e;
+  --accent: #0d9488;
+  --badge: #e6f7f4;
+}
+@media (prefers-color-scheme: dark) { :root { --win: #4ade80; --accent: #2dd4bf; --badge: #1e3a37; } }
+.dot.p1 { background: #0d9488; } .dot.p2 { background: #ea580c; }
+.rowsbox { display: flex; flex-direction: column; gap: 14px; }
+.srow { display: flex; align-items: center; gap: 18px; padding: 12px 18px; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow-card); }
+.rowtag { width: 74px; flex-shrink: 0; color: var(--muted); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; white-space: nowrap; }
+.stickset { display: flex; align-items: flex-end; gap: 10px; min-height: var(--stickh); }
+.stick { width: 16px; height: var(--stickh); border-radius: 8px; background: linear-gradient(180deg, #e0ac60, #b3782f); border: 1px solid #8a5a1d; box-shadow: inset 0 2px 2px rgba(255, 255, 255, 0.3), 2px 2px 4px rgba(0, 0, 0, 0.25); }
+.rowcount { margin-left: auto; padding: 0 9px; border-radius: 10px; background: var(--badge); color: var(--accent); font-size: 12px; line-height: 20px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <span class="brand" data-i18n=game_name></span>
+    <span class="spacer"></span>
+    <span class="pill" id="turnpill" data-deixis-id=sticks_turn data-role=status></span>
+    <span class="pill soft" id="movepill" data-deixis-id=sticks_moves data-role=status></span>
+  </header>
+  <div class="rulesbar" data-i18n=rules></div>
+  <main class="stage">
+    <div class="rowsbox" id="rowsbox"></div>
+  </main>
+</div>
+<script src="../apps/common.js"></script>
+<script>
+(function () {
+  var pos = { rows: [1, 3, 5, 7], turn: 1, moves: 0, winner: 0 };
+  try {
+    var hash = decodeURIComponent(location.hash.slice(1));
+    if (hash) pos = Object.assign(pos, JSON.parse(hash));
+  } catch (e) {}
+  window.DEIXIS.start(function (S) {
+    var fmt = function (tpl, map) {
+      return String(tpl).replace(/\{(\w+)\}/g, function (_, key) {
+        return map[key] != null ? map[key] : "{" + key + "}";
+      });
+    };
+    var html = "";
+    for (var r = 0; r < 4; r++) {
+      var n = pos.rows[r];
+      var sticks = "";
+      for (var i = 1; i <= n; i++) {
+        sticks += '<div class="stick" data-role="stick" data-deixis-id="sticks_stick_' + (r + 1) + "_" + i +
+          '" aria-label="' + DEIXIS.esc(fmt(S.stick, { row: r + 1, stick: i })) + '"></div>';
+      }
+      html += '<div class="srow" data-role="row" data-deixis-id="sticks_row_' + (r + 1) +
+        '" aria-label="' + DEIXIS.esc(fmt(S.row, { row: r + 1 })) + '">' +
+        '<span class="rowtag">' + DEIXIS.esc(fmt(S.row_label, { row: r + 1 })) + "</span>" +
+        '<div class="stickset">' + sticks + "</div>" +
+        '<span class="rowcount">' + DEIXIS.esc(fmt(S.left, { n: n })) + "</span></div>";
+    }
+    document.getElementById("rowsbox").innerHTML = html;
+    var turnEl = document.getElementById("turnpill");
+    if (pos.winner) {
+      turnEl.innerHTML = '<span class="dot p' + pos.winner + '"></span>' +
+        DEIXIS.esc(fmt(S.wins, { player: S["player_" + pos.winner] }));
+    } else {
+      turnEl.innerHTML = '<span class="dot p' + pos.turn + '"></span>' +
+        DEIXIS.esc(fmt(S.to_move, { player: S["player_" + pos.turn] }));
+    }
+    document.getElementById("movepill").textContent = fmt(S.moves, { n: pos.moves || 0 });
+  });
+})();
+</script>
+</body>
+</html>

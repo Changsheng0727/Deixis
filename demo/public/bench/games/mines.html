@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n=game_name>Minefield</title>
+<link rel="stylesheet" href="../apps/common.css">
+<link rel="stylesheet" href="games.css">
+<style>
+:root {
+  --accent: #b45309;
+  --accent-text: #ffffff;
+  --badge: #fdf3e3;
+  --tile-hi: #ffffff;
+  --tile-lo: #e9edf2;
+  --tile-edge: #d3d9e0;
+  --tile-sheen: rgba(255, 255, 255, 0.55);
+  --tile-drop: rgba(20, 22, 28, 0.18);
+  --flag: #dc2626;
+  --n1: #1d4ed8; --n2: #15803d; --n3: #b91c1c; --n4: #6d28d9;
+  --n5: #9f1239; --n6: #0f766e; --n7: #1c1e21; --n8: #5b6470;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --accent: #fbbf24;
+    --accent-text: #231a06;
+    --badge: #40331c;
+    --tile-hi: #2c313b;
+    --tile-lo: #22262e;
+    --tile-edge: #3a4150;
+    --tile-sheen: rgba(255, 255, 255, 0.08);
+    --tile-drop: rgba(0, 0, 0, 0.4);
+    --flag: #f87171;
+    --n1: #60a5fa; --n2: #4ade80; --n3: #f87171; --n4: #a78bfa;
+    --n5: #fb7185; --n6: #2dd4bf; --n7: #e7e9ee; --n8: #9aa1ac;
+  }
+}
+.dot.play { background: var(--accent); } .dot.won { background: #16a34a; } .dot.lost { background: var(--danger); }
+.restart { display: inline-flex; align-items: center; gap: 6px; border-color: var(--accent); color: var(--accent); font-weight: 600; background: var(--panel); }
+.restart svg { width: 14px; height: 14px; }
+.hud { flex-shrink: 0; display: flex; justify-content: center; gap: 8px; padding: 10px 12px 0; }
+.mframe { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow-board); padding: 8px; }
+.mgrid { display: flex; flex-direction: column; gap: 2px; }
+.mrow { display: grid; gap: 2px; }
+.mcell { width: var(--mcell); height: var(--mcell); border-radius: 6px; display: flex; align-items: center; justify-content: center; }
+.mcell.cov { background: linear-gradient(180deg, var(--tile-hi), var(--tile-lo)); border: 1px solid var(--tile-edge); box-shadow: 0 1px 2px var(--tile-drop), inset 0 1px 0 var(--tile-sheen); }
+.mcell.open { background: var(--bg); border: 1px solid transparent; }
+.mcell svg { width: 68%; height: 68%; }
+.num { font-weight: 700; font-size: calc(var(--mcell) * 0.52); line-height: 1; font-variant-numeric: tabular-nums; }
+.num.n1 { color: var(--n1); } .num.n2 { color: var(--n2); } .num.n3 { color: var(--n3); } .num.n4 { color: var(--n4); }
+.num.n5 { color: var(--n5); } .num.n6 { color: var(--n6); } .num.n7 { color: var(--n7); } .num.n8 { color: var(--n8); }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <span class="brand" data-i18n=game_name></span>
+    <span class="spacer"></span>
+    <span class="pill" id="statuspill" data-deixis-id=mines_status data-role=status></span>
+    <button class="btn restart" id="restart" data-deixis-id=mines_restart data-role=button></button>
+  </header>
+  <div class="rulesbar" data-i18n=rules></div>
+  <div class="hud">
+    <span class="pill" id="minecounter" data-deixis-id=mines_counter data-role=status></span>
+    <span class="pill" id="timerpill" data-deixis-id=mines_timer data-role=status></span>
+    <span class="pill soft" id="movepill" data-deixis-id=mines_moves data-role=status></span>
+  </div>
+  <main class="stage">
+    <div class="mframe" id="mframe">
+      <div class="mgrid" id="mgrid"></div>
+    </div>
+  </main>
+</div>
+<script>window.DEIXIS_STRINGS = {};</script>
+<script src="../apps/common.js"></script>
+<script src="../apps/play.js"></script>
+<script>
+(function () {
+  var DEFAULTS = { rows: 9, cols: 9, mines: 10, mines_at: [], revealed: [], flags: [], moves: 0, seconds: 0, status: "play" };
+  var pos = Object.assign({}, DEFAULTS);
+  try {
+    var hash = decodeURIComponent(location.hash.slice(1));
+    if (hash) pos = Object.assign(pos, JSON.parse(hash));
+  } catch (e) {}
+  var MINE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 4.6v3M12 17.4v3M4.6 13h3M17.4 13h3M6.8 6.8l2.1 2.1M16.1 16.1l2.1 2.1M6.8 19.2l2.1-2.1M16.1 9.9l2.1-2.1"/><circle cx="12" cy="13" r="4.4" fill="currentColor" stroke="none"/><circle cx="10.3" cy="11.3" r="1.1" fill="var(--panel)" stroke="none"/></svg>';
+  var FLAG_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20.5v-15" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 20.5h5" stroke="currentColor" stroke-width="1.8"/><path d="M8 5.4l8.4 2.5-2.1 1.6 2.1 1.6L8 13.7z" fill="var(--flag)" stroke="none"/></svg>';
+  var STR = null;
+  function render() {
+    var S = STR;
+    var fmt = function (tpl, map) {
+      return String(tpl).replace(/\{(\w+)\}/g, function (_, key) {
+        return map[key] != null ? map[key] : "{" + key + "}";
+      });
+    };
+    var mineSet = {}, revealedSet = {}, flagSet = {};
+    pos.mines_at.forEach(function (cell) { mineSet[cell[0] + "," + cell[1]] = 1; });
+    pos.revealed.forEach(function (cell) { revealedSet[cell[0] + "," + cell[1]] = 1; });
+    pos.flags.forEach(function (cell) { flagSet[cell[0] + "," + cell[1]] = 1; });
+    function numberAt(r, c) {
+      var n = 0;
+      for (var dr = -1; dr <= 1; dr++) {
+        for (var dc = -1; dc <= 1; dc++) {
+          if (mineSet[(r + dr) + "," + (c + dc)]) n++;
+        }
+      }
+      return n;
+    }
+    var rowsHtml = "";
+    for (var r = 0; r < pos.rows; r++) {
+      var cells = "";
+      for (var c = 0; c < pos.cols; c++) {
+        var id = "mines_cell_" + (r + 1) + "_" + (c + 1);
+        if (revealedSet[r + "," + c]) {
+          var n = numberAt(r, c);
+          var label = n ? fmt(S.cell_open, { row: r + 1, col: c + 1, n: n }) : fmt(S.cell_clear, { row: r + 1, col: c + 1 });
+          cells += '<div class="mcell open" data-role="cell" data-deixis-id="' + id + '" aria-label="' + DEIXIS.esc(label) + '">' +
+            (n ? '<span class="num n' + n + '">' + n + "</span>" : "") + "</div>";
+        } else if (flagSet[r + "," + c]) {
+          cells += '<div class="mcell cov" data-role="cell" data-deixis-id="' + id + '" aria-label="' +
+            DEIXIS.esc(fmt(S.cell_flag, { row: r + 1, col: c + 1 })) + '">' + FLAG_SVG + "</div>";
+        } else {
+          cells += '<div class="mcell cov" data-role="cell" data-deixis-id="' + id + '" aria-label="' +
+            DEIXIS.esc(fmt(S.cell_covered, { row: r + 1, col: c + 1 })) + '"></div>';
+        }
+      }
+      rowsHtml += '<div class="mrow" data-role="row" data-deixis-id="mines_row_' + (r + 1) +
+        '" aria-label="' + DEIXIS.esc(fmt(S.row, { row: r + 1 })) + '">' + cells + "</div>";
+    }
+    var grid = document.getElementById("mgrid");
+    grid.innerHTML = rowsHtml;
+    var stage = document.querySelector(".stage");
+    var gapTotal = function (n) { return (n - 1) * 2 + 18; };
+    var cell = Math.min(
+      Math.floor((stage.clientWidth - gapTotal(pos.cols)) / pos.cols),
+      Math.floor((stage.clientHeight - gapTotal(pos.rows)) / pos.rows),
+      46
+    );
+    cell = Math.max(cell, 14);
+    document.getElementById("mframe").style.setProperty("--mcell", cell + "px");
+    var rowEls = grid.children;
+    for (var i = 0; i < rowEls.length; i++) {
+      rowEls[i].style.gridTemplateColumns = "repeat(" + pos.cols + ", var(--mcell))";
+    }
+    var statusEl = document.getElementById("statuspill");
+    var statusKey = pos.status === "won" ? "status_won" : pos.status === "lost" ? "status_lost" : "status_play";
+    statusEl.innerHTML = '<span class="dot ' + (pos.status === "won" ? "won" : pos.status === "lost" ? "lost" : "play") + '"></span>' +
+      DEIXIS.esc(S[statusKey]);
+    var restart = document.getElementById("restart");
+    restart.innerHTML = DEIXIS.svg("refresh") + "<span>" + DEIXIS.esc(S.restart) + "</span>";
+    restart.setAttribute("aria-label", S.restart);
+    var left = pos.mines - pos.flags.length;
+    var counter = document.getElementById("minecounter");
+    counter.innerHTML = MINE_SVG + "<span>" + left + "</span>";
+    counter.setAttribute("aria-label", fmt(S.mines_left, { n: left }));
+    var secs = pos.seconds || 0;
+    var mm = String(Math.floor(secs / 60)).padStart(2, "0");
+    var ss = String(secs % 60).padStart(2, "0");
+    var timer = document.getElementById("timerpill");
+    timer.innerHTML = DEIXIS.svg("clock") + "<span>" + mm + ":" + ss + "</span>";
+    timer.setAttribute("aria-label", fmt(S.timer, { t: mm + ":" + ss }));
+    document.getElementById("movepill").textContent = fmt(S.moves, { n: pos.moves || 0 });
+  }
+  window.deixisRender = function (next) {
+    pos = Object.assign({}, DEFAULTS, next);
+    render();
+  };
+  window.DEIXIS.start(function (S) {
+    STR = S;
+    render();
+  });
+})();
+</script>
+</body>
+</html>

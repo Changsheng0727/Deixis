@@ -1,0 +1,55 @@
+{
+  "fourrow": {
+    "game_name": "Fourfall",
+    "rules": "Bir sütuna taş bırak. Aynı renkten dört taşı hizalayan kazanır.",
+    "to_move": "Sıra: {player}",
+    "player_1": "Kırmızı",
+    "player_2": "Sarı",
+    "wins": "{player} kazandı",
+    "draw": "Beraberlik",
+    "moves": "Hamle: {n}",
+    "drop_col": "{col}. sütuna taş bırak",
+    "cell": "Sütun {col} sıra {row}"
+  },
+  "sticks": {
+    "game_name": "Stickrows",
+    "rules": "Bir çubuğa tıkladığında o çubuk ve sağındaki tüm çubuklar alınır. Son çubuğu alan kazanır.",
+    "to_move": "Sıra: {player}",
+    "player_1": "Oyuncu 1",
+    "player_2": "Oyuncu 2",
+    "wins": "{player} kazandı",
+    "draw": "Beraberlik",
+    "moves": "Hamle: {n}",
+    "row_label": "Sıra {row}",
+    "row": "Sıra {row}",
+    "stick": "Sıra {row}, çubuk {stick}",
+    "left": "{n} kaldı"
+  },
+  "three": {
+    "game_name": "Threefold",
+    "rules": "İşaretini ızgaraya koy. Üçlüyü hizalayan kazanır.",
+    "to_move": "Sıra: {player}",
+    "player_1": "X",
+    "player_2": "O",
+    "wins": "{player} kazandı",
+    "draw": "Beraberlik",
+    "moves": "Hamle: {n}",
+    "cell": "Sıra {row} sütun {col}"
+  },
+  "mines": {
+    "game_name": "Minefield",
+    "rules": "Mayına basmadan hücreleri aç. Bir sayı, yanındaki mayınları sayar.",
+    "status_play": "Sürüyor",
+    "status_won": "Alan temizlendi",
+    "status_lost": "Mayına basıldı",
+    "moves": "Hamle: {n}",
+    "mines_left": "Kalan mayın: {n}",
+    "timer": "Süre: {t}",
+    "restart": "Yeni oyun",
+    "row": "{row}. sıra",
+    "cell_covered": "{row}. sıra {col}. sütun, kapalı",
+    "cell_flag": "{row}. sıra {col}. sütun, işaretli",
+    "cell_open": "{row}. sıra {col}. sütun, {n}",
+    "cell_clear": "{row}. sıra {col}. sütun, boş"
+  }
+}

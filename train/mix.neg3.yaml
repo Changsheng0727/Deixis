@@ -1,0 +1,6 @@
+# mix.avail.yaml plus refusal negatives at about 3% of samples (weight is relative to four sources at 1.0).
+os_atlas: 1.0
+jedi: 1.0
+aria_ui: 1.0
+agentnet: 1.0
+negatives: 0.124

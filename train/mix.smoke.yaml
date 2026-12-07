@@ -1,0 +1,4 @@
+# 200-step smoke on the three sources checked by eye (jedi held out until its instructions are fixed).
+aria_ui: 1.0
+click_100k: 1.0
+agentnet: 1.0

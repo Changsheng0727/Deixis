@@ -1,0 +1,4 @@
+# mix.avail without aria_ui (instructions often describe a different screenshot: plan/evidence/audit-targets/).
+os_atlas: 1.0
+jedi: 1.0
+agentnet: 1.0

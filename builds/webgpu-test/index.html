@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deixis ONNX WebGPU check</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 880px; margin: 2rem auto; padding: 0 1rem; }
+  label { display: block; margin: 0.75rem 0; }
+  input[type="text"], input:not([type]) { width: 100%; box-sizing: border-box; }
+  button { padding: 0.5rem 1.25rem; }
+  pre { background: #111; color: #ddd; padding: 1rem; white-space: pre-wrap; min-height: 8rem; }
+  img { max-width: 320px; display: block; margin: 0.5rem 0; }
+</style>
+</head>
+<body>
+<h1>Deixis ONNX WebGPU check</h1>
+<p>
+Loads the q4f16 ONNX export (Transformers.js layout) with Transformers.js 4.3.2
+on WebGPU and answers one screenshot with the harness prompt. Serve this file
+next to the model directory, for example
+<code>python3 -m http.server</code> in a folder holding <code>index.html</code>
+and <code>model/</code> (the exported ONNX directory), then open
+<code>http://localhost:8000/?model=./model</code>.
+</p>
+<label>Model URL <input id="model" type="text"></label>
+<label>Screenshot <input id="image" type="file" accept="image/*"></label>
+<img id="preview" alt="">
+<label>Instruction <input id="instruction" type="text" value="open the app settings"></label>
+<button id="run">Run</button>
+<pre id="log"></pre>
+<script type="module">
+import { AutoProcessor, AutoModelForImageTextToText, RawImage, env } from "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2";
+
+// The harness plain click prompt (harness/eval_screenspot_pro.py build_prompt)
+// with an empty instruction; the instruction is appended at run time.
+const PROMPT_PREFIX = "Localize an element on the GUI image according to the provided target and output a click position.\n * You must output a valid JSON following the format: {'properties': {'x': {'description': 'X coordinate as integer in [0, 1000]', 'maximum': 1000, 'minimum': 0, 'title': 'X', 'type': 'integer'}, 'y': {'description': 'Y coordinate as integer in [0, 1000]', 'maximum': 1000, 'minimum': 0, 'title': 'Y', 'type': 'integer'}}, 'required': ['x', 'y'], 'title': 'VisualLocalizerOutput', 'type': 'object'}\n Your target is:\n";
+
+env.allowLocalModels = true;
+env.allowRemoteModels = true;
+
+const logEl = document.getElementById("log");
+const log = (line) => { logEl.textContent += line + "\n"; };
+
+const modelInput = document.getElementById("model");
+modelInput.value = new URLSearchParams(location.search).get("model") ?? "./model";
+const imageInput = document.getElementById("image");
+const preview = document.getElementById("preview");
+imageInput.addEventListener("change", () => {
+  const file = imageInput.files[0];
+  preview.src = file ? URL.createObjectURL(file) : "";
+});
+
+function parsePoint(text) {
+  // Mirror the harness parse_answer: first {...} block holding int x, y in range.
+  for (const match of text.matchAll(/\{/g)) {
+    let depth = 0;
+    for (let index = match.index; index < text.length; index++) {
+      if (text[index] === "{") depth++;
+      if (text[index] === "}") depth--;
+      if (depth !== 0) continue;
+      try {
+        const value = JSON.parse(text.slice(match.index, index + 1));
+        if (Number.isInteger(value.x) && Number.isInteger(value.y)
+            && value.x >= 0 && value.x <= 1000 && value.y >= 0 && value.y <= 1000) {
+          return value;
+        }
+      } catch { /* not a JSON object; keep scanning */ }
+      break;
+    }
+  }
+  return null;
+}
+
+document.getElementById("run").addEventListener("click", async () => {
+  logEl.textContent = "";
+  try {
+    const file = imageInput.files[0];
+    if (!file) { log("Pick a screenshot first."); return; }
+    if (!navigator.gpu) { log("WebGPU is NOT available in this browser."); return; }
+    const adapter = await navigator.gpu.requestAdapter();
+    log(`WebGPU adapter: ${adapter?.info?.vendor ?? "unknown"} ${adapter?.info?.architecture ?? ""}`);
+
+    const modelUrl = modelInput.value;
+    log(`Loading ${modelUrl} (dtype q4f16, device webgpu) ...`);
+    const started = performance.now();
+    const processor = await AutoProcessor.from_pretrained(modelUrl);
+    const model = await AutoModelForImageTextToText.from_pretrained(modelUrl, {
+      dtype: "q4f16",
+      device: "webgpu",
+    });
+    log(`Loaded in ${((performance.now() - started) / 1000).toFixed(1)}s`);
+
+    const prompt = PROMPT_PREFIX + document.getElementById("instruction").value;
+    const messages = [{ role: "user", content: [{ type: "image" }, { type: "text", text: prompt }] }];
+    const text = processor.apply_chat_template(messages, {
+      tokenize: false,
+      add_generation_prompt: true,
+      enable_thinking: false,
+    });
+    const image = await RawImage.fromURL(URL.createObjectURL(file));
+    const inputs = await processor(image, text);
+
+    const generated = await model.generate({ ...inputs, max_new_tokens: 128, do_sample: false });
+    const sequences = generated.sequences ?? generated;
+    const completion = sequences.slice(null, [null, inputs.input_ids.dims.at(-1), null]);
+    const answer = processor.batch_decode(completion, { skip_special_tokens: true })[0];
+    log(`Raw answer: ${answer}`);
+
+    const point = parsePoint(answer);
+    if (point) {
+      log(`Point [0, 1000]: (${point.x}, ${point.y})`);
+      log(`Normalized: (${(point.x / 1000).toFixed(3)}, ${(point.y / 1000).toFixed(3)})`);
+    } else {
+      log("No valid {\"x\", \"y\"} JSON point in the answer.");
+    }
+  } catch (error) {
+    log(`ERROR: ${error?.message ?? error}`);
+  }
+});
+</script>
+</body>
+</html>

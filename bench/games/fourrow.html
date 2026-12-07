@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n=game_name>Fourfall</title>
+<link rel="stylesheet" href="../apps/common.css">
+<link rel="stylesheet" href="games.css">
+<style>
+:root {
+  --cell: min(9.2vh, 8.5vw);
+  --gap: 8px;
+  --board: #2563eb;
+  --board-edge: #1e40af;
+  --win: #22c55e;
+}
+@media (prefers-color-scheme: dark) { :root { --board: #1d4ed8; --board-edge: #1e3a8a; --win: #4ade80; } }
+.dot.p1 { background: #e53935; } .dot.p2 { background: #fdd835; }
+.boardbox { position: relative; }
+.colbtns { display: grid; grid-template-columns: repeat(7, var(--cell)); gap: var(--gap); padding: 0 var(--gap); margin-bottom: 10px; }
+.colbtn { width: var(--cell); height: calc(var(--cell) * 0.55); border: 1px solid var(--border); border-radius: 10px; background: var(--panel); color: var(--accent); box-shadow: var(--shadow-card); display: flex; align-items: center; justify-content: center; }
+.colbtn svg { width: 55%; height: 55%; }
+.board { display: grid; grid-template-columns: repeat(7, var(--cell)); gap: var(--gap); padding: var(--gap); background: var(--board); border: 1px solid var(--board-edge); border-radius: 14px; box-shadow: var(--shadow-board); }
+.cell { width: var(--cell); height: var(--cell); border-radius: 50%; background: var(--bg); box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.35); display: flex; align-items: center; justify-content: center; }
+.disc { width: 86%; height: 86%; border-radius: 50%; box-shadow: inset 0 -3px 5px rgba(0, 0, 0, 0.22); }
+.disc.p1 { background: radial-gradient(circle at 35% 30%, #ff8a80, #e53935 62%, #b71c1c); }
+.disc.p2 { background: radial-gradient(circle at 35% 30%, #fff59d, #fdd835 62%, #f9a825); }
+.disc.last { outline: 3px solid rgba(255, 255, 255, 0.85); outline-offset: -3px; }
+.winline { position: absolute; border: 3px solid var(--win); border-radius: 12px; background: rgba(34, 197, 94, 0.14); box-shadow: 0 0 18px rgba(34, 197, 94, 0.55); pointer-events: none; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <span class="brand" data-i18n=game_name></span>
+    <span class="spacer"></span>
+    <span class="pill" id="turnpill" data-deixis-id=fourrow_turn data-role=status></span>
+    <span class="pill soft" id="movepill" data-deixis-id=fourrow_moves data-role=status></span>
+  </header>
+  <div class="rulesbar" data-i18n=rules></div>
+  <main class="stage">
+    <div class="boardbox" id="boardbox">
+      <div class="colbtns" id="colbtns"></div>
+      <div class="board" id="board"></div>
+      <div class="winline" id="winline" data-deixis-id=fourrow_winline data-role=line style="display:none"></div>
+    </div>
+  </main>
+</div>
+<script src="../apps/common.js"></script>
+<script>
+(function () {
+  var pos = { grid: null, turn: 1, win: null, last: null, moves: null };
+  try {
+    var hash = decodeURIComponent(location.hash.slice(1));
+    if (hash) pos = Object.assign(pos, JSON.parse(hash));
+  } catch (e) {}
+  if (!pos.grid) {
+    pos.grid = [];
+    for (var r = 0; r < 6; r++) pos.grid.push([0, 0, 0, 0, 0, 0, 0]);
+  }
+  // The win-line highlight is for the demo; benchmark renders leave it off.
+  var HIGHLIGHT = /[?&]highlight=1(&|$)/.test(location.search);
+  window.DEIXIS.start(function (S) {
+    var fmt = function (tpl, map) {
+      return String(tpl).replace(/\{(\w+)\}/g, function (_, key) {
+        return map[key] != null ? map[key] : "{" + key + "}";
+      });
+    };
+    var cols = "";
+    for (var c = 0; c < 7; c++) {
+      cols += '<button class="colbtn" data-role="button" data-deixis-id="fourrow_col_' + (c + 1) +
+        '" aria-label="' + DEIXIS.esc(fmt(S.drop_col, { col: c + 1 })) + '">' + DEIXIS.svg("down") + "</button>";
+    }
+    var cells = "", discs = 0;
+    for (var r = 5; r >= 0; r--) {
+      for (var c2 = 0; c2 < 7; c2++) {
+        var v = pos.grid[r][c2];
+        if (v) discs++;
+        var last = pos.last && pos.last[0] === c2 && pos.last[1] === r;
+        cells += '<div class="cell" data-role="cell" data-deixis-id="fourrow_cell_' + (c2 + 1) + "_" + (r + 1) +
+          '" aria-label="' + DEIXIS.esc(fmt(S.cell, { col: c2 + 1, row: r + 1 })) + '">' +
+          (v ? '<div class="disc p' + v + (last ? " last" : "") + '"></div>' : "") + "</div>";
+      }
+    }
+    document.getElementById("colbtns").innerHTML = cols;
+    document.getElementById("board").innerHTML = cells;
+    var turnEl = document.getElementById("turnpill");
+    if (pos.win) {
+      turnEl.innerHTML = '<span class="dot p' + pos.win.player + '"></span>' +
+        DEIXIS.esc(fmt(S.wins, { player: S["player_" + pos.win.player] }));
+    } else if (discs >= 42) {
+      turnEl.textContent = S.draw;
+    } else {
+      turnEl.innerHTML = '<span class="dot p' + pos.turn + '"></span>' +
+        DEIXIS.esc(fmt(S.to_move, { player: S["player_" + pos.turn] }));
+    }
+    document.getElementById("movepill").textContent = fmt(S.moves, { n: pos.moves != null ? pos.moves : discs });
+    if (HIGHLIGHT && pos.win && pos.win.line && pos.win.line.length) {
+      var bb = document.getElementById("boardbox").getBoundingClientRect();
+      var x1 = 1e9, y1 = 1e9, x2 = -1e9, y2 = -1e9;
+      pos.win.line.forEach(function (cell) {
+        var el = document.querySelector('[data-deixis-id="fourrow_cell_' + (cell[0] + 1) + "_" + (cell[1] + 1) + '"]');
+        if (!el) return;
+        var rc = el.getBoundingClientRect();
+        x1 = Math.min(x1, rc.left); y1 = Math.min(y1, rc.top);
+        x2 = Math.max(x2, rc.right); y2 = Math.max(y2, rc.bottom);
+      });
+      var w = document.getElementById("winline"), pad = 6;
+      w.style.display = "block";
+      w.style.left = (x1 - bb.left - pad) + "px";
+      w.style.top = (y1 - bb.top - pad) + "px";
+      w.style.width = (x2 - x1 + 2 * pad) + "px";
+      w.style.height = (y2 - y1 + 2 * pad) + "px";
+    }
+  });
+})();
+</script>
+</body>
+</html>

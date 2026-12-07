@@ -1,0 +1,55 @@
+{
+  "fourrow": {
+    "game_name": "Fourfall",
+    "rules": "Drop a disc into a column. Four of your color in a line wins.",
+    "to_move": "To move: {player}",
+    "player_1": "Red",
+    "player_2": "Yellow",
+    "wins": "{player} wins",
+    "draw": "Draw",
+    "moves": "Moves: {n}",
+    "drop_col": "Drop a disc in column {col}",
+    "cell": "Column {col} row {row}"
+  },
+  "sticks": {
+    "game_name": "Stickrows",
+    "rules": "Click a stick to take it and every stick to its right. Whoever takes the last stick wins.",
+    "to_move": "To move: {player}",
+    "player_1": "Player 1",
+    "player_2": "Player 2",
+    "wins": "{player} wins",
+    "draw": "Draw",
+    "moves": "Moves: {n}",
+    "row_label": "Row {row}",
+    "row": "Row {row}",
+    "stick": "Stick {stick} in row {row}",
+    "left": "{n} left"
+  },
+  "three": {
+    "game_name": "Threefold",
+    "rules": "Place your mark on the grid. Three in a row wins.",
+    "to_move": "To move: {player}",
+    "player_1": "X",
+    "player_2": "O",
+    "wins": "{player} wins",
+    "draw": "Draw",
+    "moves": "Moves: {n}",
+    "cell": "Row {row} column {col}"
+  },
+  "mines": {
+    "game_name": "Minefield",
+    "rules": "Reveal cells without hitting a mine. A number counts the mines next to it.",
+    "status_play": "In progress",
+    "status_won": "Board cleared",
+    "status_lost": "Mine hit",
+    "moves": "Moves: {n}",
+    "mines_left": "Mines left: {n}",
+    "timer": "Time: {t}",
+    "restart": "New game",
+    "row": "Row {row}",
+    "cell_covered": "Row {row} column {col}, covered",
+    "cell_flag": "Row {row} column {col}, flagged",
+    "cell_open": "Row {row} column {col}, {n}",
+    "cell_clear": "Row {row} column {col}, clear"
+  }
+}

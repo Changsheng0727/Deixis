@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kodlam</title>
+<link rel="stylesheet" href="common.css">
+<style>
+:root { --accent: #0891b2; --accent-text: #ffffff; --badge: #cffafe; --code-bg: #fbfcfd; --warn: #d97706; --error: #dc2626; }
+@media (prefers-color-scheme: dark) { :root { --accent: #22d3ee; --accent-text: #083344; --badge: #164e63; --code-bg: #191c22; --warn: #fbbf24; --error: #f87171; } }
+.statusbar { height: 24px; }
+.statusbar .ibtn { width: 22px; height: 22px; }
+.statusbar .ibtn svg { width: 14px; height: 14px; }
+.tabstrip { flex: 1 1 0; height: 100%; min-width: 0; display: flex; overflow: hidden; }
+.etab { display: flex; align-items: center; gap: 4px; width: 170px; height: 30px; padding: 0 4px 0 10px; border-right: 1px solid var(--border); border-top: 2px solid transparent; color: var(--muted); white-space: nowrap; flex-shrink: 0; }
+.etab.active { background: var(--bg); color: var(--text); border-top-color: var(--accent); }
+.etab .cell { flex: 1 1 0; }
+.activity { width: 44px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 0; background: var(--panel); border-right: 1px solid var(--border); overflow: hidden; }
+.titem { display: flex; align-items: center; gap: 6px; height: 24px; padding: 0 6px; border-radius: 4px; white-space: nowrap; overflow: hidden; flex-shrink: 0; }
+.titem svg { width: 14px; height: 14px; color: var(--muted); }
+.titem .cell { flex: 1 1 0; }
+.crumbs { height: 32px; }
+.crumb { height: 22px; padding: 0 6px; border: 0; border-radius: 4px; background: none; color: var(--muted); white-space: nowrap; flex-shrink: 0; }
+.crumb.active { color: var(--text); }
+.crumb-sep { color: var(--muted); flex-shrink: 0; }
+.editor { flex: 1; min-height: 0; background: var(--code-bg); overflow: hidden; padding: 4px 0; }
+.line { display: flex; height: 18px; line-height: 18px; font-family: "DejaVu Sans Mono", Menlo, Consolas, monospace; font-size: 12px; white-space: pre; }
+.ln { flex: 0 0 44px; padding-right: 12px; text-align: right; color: var(--muted); user-select: none; }
+.panel { height: 190px; flex-shrink: 0; display: flex; flex-direction: column; background: var(--panel); overflow: hidden; }
+.ptab { height: 100%; padding: 0 10px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--muted); font-size: 12px; white-space: nowrap; flex-shrink: 0; }
+.ptab.active { color: var(--text); border-bottom-color: var(--accent); }
+.prow { display: flex; align-items: center; gap: 8px; height: 28px; padding: 0 8px 0 12px; white-space: nowrap; flex-shrink: 0; }
+.sev { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.sev.error { background: var(--error); } .sev.warn { background: var(--warn); }
+.pmsg { flex: 1 1 0; border: 0; background: none; padding: 0; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
+.prow .acts { flex: 0 0 60px; }
+@media (max-width: 700px) {
+  .side { display: none; }
+  .panel { height: 150px; }
+  .etab { width: 150px; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="titlebar">
+    <button class="ibtn show-m" data-icon=menu data-role=button data-deixis-id=editor_menu data-i18n-attr=aria-label:menu></button>
+    <div class="tabstrip" id="tabstrip"></div>
+    <button class="ibtn hide-m" data-icon=search data-role=button data-deixis-id=editor_search_top data-i18n-attr=aria-label:search></button>
+    <button class="ibtn hide-m" data-icon=folder data-role=button data-deixis-id=editor_open data-i18n-attr=aria-label:open_folder></button>
+    <button class="ibtn" data-icon=play data-role=button data-deixis-id=editor_run data-i18n-attr=aria-label:run_file></button>
+    <button class="ibtn hide-m" data-icon=split data-role=button data-deixis-id=editor_split data-i18n-attr=aria-label:split_editor></button>
+    <button class="ibtn" data-icon=dots data-role=button data-deixis-id=editor_more data-i18n-attr=aria-label:more></button>
+  </div>
+  <div class="main">
+    <nav class="activity" id="activity"></nav>
+    <aside class="side">
+      <div class="sidebar-head"><span data-i18n=explorer></span><span class="spacer"></span>
+        <button class="ibtn" data-icon=fileplus data-role=button data-deixis-id=editor_new_file data-i18n-attr=aria-label:new_file></button>
+        <button class="ibtn" data-icon=folderplus data-role=button data-deixis-id=editor_new_folder data-i18n-attr=aria-label:new_folder></button>
+        <button class="ibtn" data-icon=refresh data-role=button data-deixis-id=editor_refresh_tree data-i18n-attr=aria-label:refresh></button>
+        <button class="ibtn" data-icon=collapse data-role=button data-deixis-id=editor_collapse_all data-i18n-attr=aria-label:collapse_all></button>
+      </div>
+      <div class="scroller" id="tree"></div>
+    </aside>
+    <section class="content">
+      <div class="toolbar crumbs">
+        <button class="ibtn" data-icon=down data-role=button data-deixis-id=editor_crumb_menu data-i18n-attr=aria-label:crumb_menu></button>
+        <button class="crumb" data-role=link data-deixis-id=editor_crumb_1 data-i18n=crumb_1></button><span class="crumb-sep">›</span>
+        <button class="crumb" data-role=link data-deixis-id=editor_crumb_2 data-i18n=crumb_2></button><span class="crumb-sep">›</span>
+        <button class="crumb active" data-role=link data-deixis-id=editor_crumb_3 data-i18n=crumb_3></button>
+        <span class="spacer"></span>
+        <button class="ibtn hide-m" data-icon=edit data-role=button data-deixis-id=editor_format data-i18n-attr=aria-label:format></button>
+        <button class="ibtn hide-m" data-icon=wrap data-role=button data-deixis-id=editor_wrap data-i18n-attr=aria-label:wrap></button>
+        <button class="ibtn hide-m" data-icon=eye data-role=button data-deixis-id=editor_minimap data-i18n-attr=aria-label:minimap></button>
+        <button class="ibtn" data-icon=bug data-role=button data-deixis-id=editor_debug data-i18n-attr=aria-label:debug></button>
+        <button class="ibtn" data-icon=dots data-role=button data-deixis-id=editor_more_edit data-i18n-attr=aria-label:more></button>
+      </div>
+      <div class="editor" id="editor"></div>
+      <div class="panel">
+        <div class="ptabs">
+          <button class="ptab active" data-role=tab data-deixis-id=editor_ptab_problems data-i18n=tab_problems></button>
+          <button class="ptab" data-role=tab data-deixis-id=editor_ptab_output data-i18n=tab_output></button>
+          <button class="ptab" data-role=tab data-deixis-id=editor_ptab_terminal data-i18n=tab_terminal></button>
+          <button class="ptab hide-m" data-role=tab data-deixis-id=editor_ptab_debug data-i18n=tab_debug></button>
+          <button class="ptab hide-m" data-role=tab data-deixis-id=editor_ptab_ports data-i18n=tab_ports></button>
+          <span class="spacer"></span>
+          <button class="ibtn" data-icon=plus data-role=button data-deixis-id=editor_new_terminal data-i18n-attr=aria-label:new_terminal></button>
+          <button class="ibtn" data-icon=trash data-role=button data-deixis-id=editor_clear_panel data-i18n-attr=aria-label:clear_panel></button>
+          <button class="ibtn hide-m" data-icon=refresh data-role=button data-deixis-id=editor_refresh_panel data-i18n-attr=aria-label:refresh></button>
+          <button class="ibtn hide-m" data-icon=dots data-role=button data-deixis-id=editor_panel_more data-i18n-attr=aria-label:more></button>
+        </div>
+        <div class="scroller" id="problems"></div>
+      </div>
+    </section>
+  </div>
+  <footer class="statusbar">
+    <button class="ibtn" data-icon=branch data-role=button data-deixis-id=editor_branch data-i18n-attr=aria-label:source_control></button>
+    <button class="ibtn" data-icon=refresh data-role=button data-deixis-id=editor_sync data-i18n-attr=aria-label:sync></button>
+    <button class=sbtn data-role=button data-deixis-id=editor_errors data-i18n=errors></button>
+    <button class="sbtn hide-m" data-role=button data-deixis-id=editor_warnings data-i18n=warnings></button>
+    <span class="spacer"></span>
+    <button class=sbtn data-role=button data-deixis-id=editor_language data-i18n=language_mode></button>
+    <button class=sbtn data-role=button data-deixis-id=editor_spaces data-i18n=indent></button>
+    <button class="sbtn hide-m" data-role=button data-deixis-id=editor_encoding data-i18n=encoding></button>
+    <button class="sbtn hide-m" data-role=button data-deixis-id=editor_eol data-i18n=eol></button>
+    <button class="ibtn hide-m" data-icon=bell data-role=button data-deixis-id=editor_notifications data-i18n-attr=aria-label:notifications></button>
+    <button class="ibtn" data-icon=moon data-role=button data-deixis-id=editor_theme data-i18n-attr=aria-label:theme></button>
+  </footer>
+</div>
+<script src="common.js"></script>
+<script>
+DEIXIS.start(function (S) {
+  var strip = document.getElementById("tabstrip");
+  var tabW = window.innerWidth <= 700 ? 150 : 170;
+  var tabs = Math.min(S.tab_files.length, Math.max(1, Math.floor((strip.clientWidth + 4) / tabW)));
+  strip.innerHTML = S.tab_files.slice(0, tabs).map(function (name, index) {
+    var k = index + 1;
+    return '<div class="etab' + (k === (S.active_tab || 1) ? " active" : "") + '" tabindex="0" data-role="tab" data-deixis-id="editor_tab_' + k + '"><span class="cell">' + DEIXIS.esc(name) + "</span>" +
+      DEIXIS.ibtn("editor_close_" + k, S.close + " " + name, "close") + "</div>";
+  }).join("");
+  var ACTIVITY = [["files", "act_files", "file"], ["search", "search", "search"], ["source_control", "source_control", "branch"], ["extensions", "extensions", "extensions"], ["debug", "debug", "bug"], ["tests", "tests", "tests"], ["terminal", "tab_terminal", "terminal"], ["remote", "remote", "monitor"], ["settings", "settings", "gear"]];
+  document.getElementById("activity").innerHTML = ACTIVITY.map(function (item, index) {
+    return DEIXIS.ibtn("editor_act_" + item[0], S[item[1]], item[2], index === 0 ? "active" : "");
+  }).join("") + '<span class="spacer"></span>' + DEIXIS.ibtn("editor_account", S.account, "user");
+  var tree = document.getElementById("tree");
+  var items = S.tree.slice(0, DEIXIS.fit(tree, 24));
+  tree.innerHTML = items.map(function (item, index) {
+    var parts = item.split(":"), depth = Number(parts[0]), name = parts[1], folder = name.slice(-1) === "/";
+    return '<div class="titem" tabindex="0" data-role="' + (folder ? "folder" : "link") + '" data-deixis-id="editor_tree_' + (index + 1) + '" style="padding-left:' + (6 + depth * 12) + 'px">' +
+      DEIXIS.svg(folder ? "down" : "file") + (folder ? DEIXIS.svg("folder") : "") + '<span class="cell">' + DEIXIS.esc(folder ? name.slice(0, -1) : name) + "</span></div>";
+  }).join("");
+  document.getElementById("editor").innerHTML = S.code.map(function (line, index) {
+    return '<div class="line"><span class="ln">' + (index + 1) + "</span><span>" + DEIXIS.esc(line) + "</span></div>";
+  }).join("");
+  var panel = document.getElementById("problems");
+  var n = Math.min(S.problem_msg.length, DEIXIS.fit(panel, 28));
+  panel.innerHTML = S.problem_msg.slice(0, n).map(function (msg, index) {
+    var k = index + 1;
+    return '<div class="prow"><span class="sev ' + (k === 1 ? "error" : "warn") + '"></span>' +
+      '<button class="pmsg" data-role="row" data-deixis-id="editor_problem_' + k + '">' + DEIXIS.esc(S.problem_file[index] + ":" + S.problem_line[index] + " " + msg) + "</button>" +
+      '<span class="acts">' + DEIXIS.ibtn("editor_fix_" + k, S.quick_fix, "edit") + DEIXIS.ibtn("editor_copy_" + k, S.copy, "copy", "hide-m") + "</span></div>";
+  }).join("");
+});
+</script>
+</body>
+</html>

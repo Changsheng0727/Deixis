@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+# run evidence only: logs and predictions
+runs/*
+!runs/*.log
+!runs/*/
+runs/*/*
+!runs/*/out.jsonl
+!runs/*/out.json
+!runs/*/job.log
+.venv-test/
+promo/.venv

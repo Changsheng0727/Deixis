@@ -1,0 +1,7 @@
+# Test dependencies on top of requirements.txt. Install torch and torchvision
+# first from the CPU index so tests do not pull the multi-GB CUDA builds:
+#   uv pip install --python train/.venv/bin/python torch torchvision --index-url https://download.pytorch.org/whl/cpu
+# torchvision is needed only by the opt-in online identity test (the Holo
+# processor's video processor imports it; Colab images already ship it).
+-r requirements.txt
+pytest==9.2.0

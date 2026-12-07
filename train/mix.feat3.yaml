@@ -1,0 +1,21 @@
+# Feature arm v3 (2026-12-06): synth v2 in six languages (en, tr, de, ja, ko, zh) as about half the mix,
+# drags from gui_drag, grounding_anything, videogui_action and dragon, multilingual web elements (waveui, cagui),
+# and public click replay. Synth v1 is left out (v2 replaces it). Use with --sampling mix --prompt-mode refusal.
+deixis_synth2: 3.0
+deixis_synth2_neg: 0.6
+gui_drag: 0.5
+grounding_anything: 0.5
+videogui_action: 0.15
+dragon: 0.15
+groundcua: 0.35
+gta1_grounding: 0.35
+os_atlas: 0.25
+jedi: 0.25
+waveui: 0.25
+cagui: 0.15
+rico_refexp: 0.15
+rico_widget: 0.15
+os_genesis_mobile: 0.15
+hcompany_trajectories: 0.15
+scalecua: 0.25
+negatives: 0.2

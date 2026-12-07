@@ -1,0 +1,10 @@
+# No gradio and no spaces lines: the Space builder installs gradio from
+# sdk_version and spaces itself. The pins are the harness runtime
+# (harness/eval_screenspot_pro.py RUNTIME_REQUIREMENTS, train/requirements.txt);
+# torchvision is required by the Qwen3.5 processor.
+transformers==5.26.0
+torch
+torchvision
+accelerate==1.16.0
+flash-linear-attention==0.6.1
+pillow

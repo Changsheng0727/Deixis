@@ -1,0 +1,10 @@
+# Feature arm v1 (2026-12-05): synthetic click, box, drag, not_found in en/tr/de (deixis_synth v1) plus public replay.
+# Use with --sampling mix --prompt-mode refusal.
+deixis_synth: 1.0
+deixis_synth_neg: 0.5
+gui_drag: 0.3
+groundcua: 0.5
+os_atlas: 0.5
+jedi: 0.5
+autogui: 0.3
+negatives: 0.3

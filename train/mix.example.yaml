@@ -1,0 +1,18 @@
+# Stage A data mix weights per source (all 14 training sources from
+# CLICKER-0.8B.md section 4). Weights scale the interleave probability in
+# train/data.py mix_order; every selected record is seen once per epoch.
+os_atlas: 1.0
+jedi: 1.0
+agentnet: 1.0
+aria_ui: 1.0
+groundcua: 1.0
+click_100k: 1.0
+scalecua: 1.0
+autogui: 1.0
+dragon: 1.0
+gui_drag: 1.0
+android_control: 1.0
+android_control_curated: 1.0
+gui_odyssey: 1.0
+hcompany_trajectories: 1.0
+# negatives: 0.05  # NOT_FOUND records from data/negatives.py (D-13); train with --prompt-mode refusal

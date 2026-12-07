@@ -1,0 +1,7 @@
+# Desktop arm. The Trainer samples at random over all records (train_sampling_strategy="random"), so a source's
+# share is its record count; weights here only include or exclude. GroundCUA (35,629 pro desktop-app records)
+# is about 39% of samples. aria_ui out (plan/evidence/audit-targets/), click_100k out (web and mobile).
+groundcua: 1.0
+os_atlas: 1.0
+jedi: 1.0
+autogui: 1.0

@@ -1,0 +1,926 @@
+{
+ "source": {
+  "click": {
+   "task": "click",
+   "file": "a0w050-click/out.jsonl"
+  },
+  "nf": {
+   "task": "click",
+   "file": "a0w050-nf/out.jsonl"
+  },
+  "box": {
+   "task": "box",
+   "file": "a0w050-box/out.jsonl"
+  },
+  "drag": {
+   "task": "drag",
+   "file": "a9w050-drag/out.jsonl"
+  }
+ },
+ "cases": [
+  {
+   "file": "click",
+   "task": "click",
+   "line": 706,
+   "raw_answer": "{\"x\":602, \"y\":155}",
+   "expected": [
+    602,
+    155
+   ]
+  },
+  {
+   "file": "click",
+   "task": "click",
+   "line": 725,
+   "raw_answer": "{\"x\": 927, \"y\": 20}",
+   "expected": [
+    927,
+    20
+   ]
+  },
+  {
+   "file": "click",
+   "task": "click",
+   "line": 861,
+   "raw_answer": "{\"not_found\": true}",
+   "expected": "not_found"
+  },
+  {
+   "file": "click",
+   "task": "click",
+   "line": 1501,
+   "raw_answer": "{\"x\": 111, \"y\": 956}",
+   "expected": [
+    111,
+    956
+   ]
+  },
+  {
+   "file": "click",
+   "task": "click",
+   "line": 1556,
+   "raw_answer": "{\"x\": 17, \"y\": 337}",
+   "expected": [
+    17,
+    337
+   ]
+  },
+  {
+   "file": "click",
+   "task": "click",
+   "line": 1587,
+   "raw_answer": "{\"x\":457, \"y\":355}",
+   "expected": [
+    457,
+    355
+   ]
+  },
+  {
+   "file": "click",
+   "task": "click",
+   "line": 1847,
+   "raw_answer": "{\"not_found\": true}",
+   "expected": "not_found"
+  },
+  {
+   "file": "click",
+   "task": "click",
+   "line": 1884,
+   "raw_answer": "{\"not_found\": true}",
+   "expected": "not_found"
+  },
+  {
+   "file": "click",
+   "task": "click",
+   "line": 1934,
+   "raw_answer": "{\"x\":605, \"y\":156}",
+   "expected": [
+    605,
+    156
+   ]
+  },
+  {
+   "file": "click",
+   "task": "click",
+   "line": 2312,
+   "raw_answer": "{\"not_found\": true}",
+   "expected": "not_found"
+  },
+  {
+   "file": "click",
+   "task": "click",
+   "line": 2731,
+   "raw_answer": "{\"x\": 92, \"y\": 362}",
+   "expected": [
+    92,
+    362
+   ]
+  },
+  {
+   "file": "click",
+   "task": "click",
+   "line": 2822,
+   "raw_answer": "{\"not_found\": true}",
+   "expected": "not_found"
+  },
+  {
+   "file": "click",
+   "task": "click",
+   "line": 3102,
+   "raw_answer": "{\"x\": 848, \"y\": 30}",
+   "expected": [
+    848,
+    30
+   ]
+  },
+  {
+   "file": "click",
+   "task": "click",
+   "line": 3126,
+   "raw_answer": "{\"x\": 17, \"y\": 306}",
+   "expected": [
+    17,
+    306
+   ]
+  },
+  {
+   "file": "click",
+   "task": "click",
+   "line": 3195,
+   "raw_answer": "{\"x\":450, \"y\":255}",
+   "expected": [
+    450,
+    255
+   ]
+  },
+  {
+   "file": "click",
+   "task": "click",
+   "line": 3963,
+   "raw_answer": "{\"not_found\": true}",
+   "expected": "not_found"
+  },
+  {
+   "file": "click",
+   "task": "click",
+   "line": 4191,
+   "raw_answer": "{\"x\":976, \"y\":989}",
+   "expected": [
+    976,
+    989
+   ]
+  },
+  {
+   "file": "click",
+   "task": "click",
+   "line": 4298,
+   "raw_answer": "{\"x\":611, \"y\":217}",
+   "expected": [
+    611,
+    217
+   ]
+  },
+  {
+   "file": "click",
+   "task": "click",
+   "line": 4638,
+   "raw_answer": "{\"x\": 859, \"y\": 22}",
+   "expected": [
+    859,
+    22
+   ]
+  },
+  {
+   "file": "click",
+   "task": "click",
+   "line": 4710,
+   "raw_answer": "{\"not_found\": true}",
+   "expected": "not_found"
+  },
+  {
+   "file": "nf",
+   "task": "click",
+   "line": 12,
+   "raw_answer": "{\"not_found\": true}",
+   "expected": "not_found"
+  },
+  {
+   "file": "nf",
+   "task": "click",
+   "line": 78,
+   "raw_answer": "{\"x\": 930, \"y\": 985}",
+   "expected": [
+    930,
+    985
+   ]
+  },
+  {
+   "file": "nf",
+   "task": "click",
+   "line": 80,
+   "raw_answer": "{\"x\": 284, \"y\": 314}",
+   "expected": [
+    284,
+    314
+   ]
+  },
+  {
+   "file": "nf",
+   "task": "click",
+   "line": 107,
+   "raw_answer": "{\"not_found\": true}",
+   "expected": "not_found"
+  },
+  {
+   "file": "nf",
+   "task": "click",
+   "line": 110,
+   "raw_answer": "{\"not_found\": true}",
+   "expected": "not_found"
+  },
+  {
+   "file": "nf",
+   "task": "click",
+   "line": 125,
+   "raw_answer": "{\"not_found\": true}",
+   "expected": "not_found"
+  },
+  {
+   "file": "nf",
+   "task": "click",
+   "line": 129,
+   "raw_answer": "{\"x\": 500, \"y\": 954}",
+   "expected": [
+    500,
+    954
+   ]
+  },
+  {
+   "file": "nf",
+   "task": "click",
+   "line": 131,
+   "raw_answer": "{\"x\": 265, \"y\": 311}",
+   "expected": [
+    265,
+    311
+   ]
+  },
+  {
+   "file": "nf",
+   "task": "click",
+   "line": 152,
+   "raw_answer": "{\"x\": 100, \"y\": 942}",
+   "expected": [
+    100,
+    942
+   ]
+  },
+  {
+   "file": "nf",
+   "task": "click",
+   "line": 154,
+   "raw_answer": "{\"x\": 415, \"y\": 385}",
+   "expected": [
+    415,
+    385
+   ]
+  },
+  {
+   "file": "nf",
+   "task": "click",
+   "line": 199,
+   "raw_answer": "{\"x\": 222, \"y\": 899}",
+   "expected": [
+    222,
+    899
+   ]
+  },
+  {
+   "file": "nf",
+   "task": "click",
+   "line": 218,
+   "raw_answer": "{\"x\": 141, \"y\": 281}",
+   "expected": [
+    141,
+    281
+   ]
+  },
+  {
+   "file": "nf",
+   "task": "click",
+   "line": 225,
+   "raw_answer": "{\"not_found\": true}",
+   "expected": "not_found"
+  },
+  {
+   "file": "nf",
+   "task": "click",
+   "line": 240,
+   "raw_answer": "{\"x\": 100, \"y\": 324}",
+   "expected": [
+    100,
+    324
+   ]
+  },
+  {
+   "file": "nf",
+   "task": "click",
+   "line": 276,
+   "raw_answer": "{\"not_found\": true}",
+   "expected": "not_found"
+  },
+  {
+   "file": "nf",
+   "task": "click",
+   "line": 282,
+   "raw_answer": "{\"not_found\": true}",
+   "expected": "not_found"
+  },
+  {
+   "file": "nf",
+   "task": "click",
+   "line": 317,
+   "raw_answer": "{\"not_found\": true}",
+   "expected": "not_found"
+  },
+  {
+   "file": "nf",
+   "task": "click",
+   "line": 324,
+   "raw_answer": "{\"not_found\": true}",
+   "expected": "not_found"
+  },
+  {
+   "file": "nf",
+   "task": "click",
+   "line": 332,
+   "raw_answer": "{\"x\": 149, \"y\": 281}",
+   "expected": [
+    149,
+    281
+   ]
+  },
+  {
+   "file": "nf",
+   "task": "click",
+   "line": 348,
+   "raw_answer": "{\"not_found\": true}",
+   "expected": "not_found"
+  },
+  {
+   "file": "box",
+   "task": "box",
+   "line": 38,
+   "raw_answer": "{\"box\": [959, 738, 974, 764]}",
+   "expected": [
+    959,
+    738,
+    974,
+    764
+   ]
+  },
+  {
+   "file": "box",
+   "task": "box",
+   "line": 333,
+   "raw_answer": "{\"box\": [6, 946, 19, 969]}",
+   "expected": [
+    6,
+    946,
+    19,
+    969
+   ]
+  },
+  {
+   "file": "box",
+   "task": "box",
+   "line": 421,
+   "raw_answer": "{\"box\": [81, 585, 165, 628]}",
+   "expected": [
+    81,
+    585,
+    165,
+    628
+   ]
+  },
+  {
+   "file": "box",
+   "task": "box",
+   "line": 471,
+   "raw_answer": "{\"box\": [17, 135, 40, 172]}",
+   "expected": [
+    17,
+    135,
+    40,
+    172
+   ]
+  },
+  {
+   "file": "box",
+   "task": "box",
+   "line": 654,
+   "raw_answer": "{\"box\": [279, 272, 369, 295]}",
+   "expected": [
+    279,
+    272,
+    369,
+    295
+   ]
+  },
+  {
+   "file": "box",
+   "task": "box",
+   "line": 972,
+   "raw_answer": "{\"box\": [11, 50, 100, 86]}",
+   "expected": [
+    11,
+    50,
+    100,
+    86
+   ]
+  },
+  {
+   "file": "box",
+   "task": "box",
+   "line": 1282,
+   "raw_answer": "{\"box\": [920, 739, 941, 764]}",
+   "expected": [
+    920,
+    739,
+    941,
+    764
+   ]
+  },
+  {
+   "file": "box",
+   "task": "box",
+   "line": 1361,
+   "raw_answer": "{\"box\": [93, 49, 104, 70]}",
+   "expected": [
+    93,
+    49,
+    104,
+    70
+   ]
+  },
+  {
+   "file": "box",
+   "task": "box",
+   "line": 1438,
+   "raw_answer": "{\"box\": [412, 412, 488, 435]}",
+   "expected": [
+    412,
+    412,
+    488,
+    435
+   ]
+  },
+  {
+   "file": "box",
+   "task": "box",
+   "line": 1455,
+   "raw_answer": "{\"box\": [873, 962, 904, 998]}",
+   "expected": [
+    873,
+    962,
+    904,
+    998
+   ]
+  },
+  {
+   "file": "box",
+   "task": "box",
+   "line": 1724,
+   "raw_answer": "{\"box\": [979, 836, 985, 852]}",
+   "expected": [
+    979,
+    836,
+    985,
+    852
+   ]
+  },
+  {
+   "file": "box",
+   "task": "box",
+   "line": 1959,
+   "raw_answer": "{\"box\": [241, 277, 262, 296]}",
+   "expected": [
+    241,
+    277,
+    262,
+    296
+   ]
+  },
+  {
+   "file": "box",
+   "task": "box",
+   "line": 2626,
+   "raw_answer": "{\"box\": [10, 42, 100, 74]}",
+   "expected": [
+    10,
+    42,
+    100,
+    74
+   ]
+  },
+  {
+   "file": "box",
+   "task": "box",
+   "line": 2685,
+   "raw_answer": "{\"box\": [727, 112, 751, 148]}",
+   "expected": [
+    727,
+    112,
+    751,
+    148
+   ]
+  },
+  {
+   "file": "box",
+   "task": "box",
+   "line": 2821,
+   "raw_answer": "{\"box\": [615, 967, 677, 1000]}",
+   "expected": [
+    615,
+    967,
+    677,
+    1000
+   ]
+  },
+  {
+   "file": "box",
+   "task": "box",
+   "line": 3459,
+   "raw_answer": "{\"box\": [10, 53, 109, 86]}",
+   "expected": [
+    10,
+    53,
+    109,
+    86
+   ]
+  },
+  {
+   "file": "box",
+   "task": "box",
+   "line": 3526,
+   "raw_answer": "{\"box\": [115, 250, 141, 269]}",
+   "expected": [
+    115,
+    250,
+    141,
+    269
+   ]
+  },
+  {
+   "file": "box",
+   "task": "box",
+   "line": 3643,
+   "raw_answer": "{\"not_found\": true}",
+   "expected": "not_found"
+  },
+  {
+   "file": "box",
+   "task": "box",
+   "line": 3800,
+   "raw_answer": "{\"box\": [82, 969, 164, 1000]}",
+   "expected": [
+    82,
+    969,
+    164,
+    1000
+   ]
+  },
+  {
+   "file": "box",
+   "task": "box",
+   "line": 4487,
+   "raw_answer": "{\"box\": [205, 849, 380, 879]}",
+   "expected": [
+    205,
+    849,
+    380,
+    879
+   ]
+  },
+  {
+   "file": "drag",
+   "task": "drag",
+   "line": 6,
+   "raw_answer": "{\"start\": {\"x\": 86, \"y\": 448}, \"end\": {\"x\": 86, \"y\": 448}}",
+   "expected": {
+    "start": [
+     86,
+     448
+    ],
+    "end": [
+     86,
+     448
+    ]
+   }
+  },
+  {
+   "file": "drag",
+   "task": "drag",
+   "line": 7,
+   "raw_answer": "{\"start\": {\"x\": 106, \"y\": 544}, \"end\": {\"x\": 106, \"y\": 351}}",
+   "expected": {
+    "start": [
+     106,
+     544
+    ],
+    "end": [
+     106,
+     351
+    ]
+   }
+  },
+  {
+   "file": "drag",
+   "task": "drag",
+   "line": 18,
+   "raw_answer": "{\"start\": {\"x\": 450, \"y\": 159}, \"end\": {\"x\": 412, \"y\": 159}}",
+   "expected": {
+    "start": [
+     450,
+     159
+    ],
+    "end": [
+     412,
+     159
+    ]
+   }
+  },
+  {
+   "file": "drag",
+   "task": "drag",
+   "line": 23,
+   "raw_answer": "{\"start\": {\"x\": 557, \"y\": 161}, \"end\": {\"x\": 446, \"y\": 161}}",
+   "expected": {
+    "start": [
+     557,
+     161
+    ],
+    "end": [
+     446,
+     161
+    ]
+   }
+  },
+  {
+   "file": "drag",
+   "task": "drag",
+   "line": 55,
+   "raw_answer": "{\"start\": {\"x\": 58, \"y\": 497}, \"end\": {\"x\": 58, \"y\": 540}}",
+   "expected": {
+    "start": [
+     58,
+     497
+    ],
+    "end": [
+     58,
+     540
+    ]
+   }
+  },
+  {
+   "file": "drag",
+   "task": "drag",
+   "line": 63,
+   "raw_answer": "{\"start\": {\"x\": 173, \"y\": 216}, \"end\": {\"x\": 363, \"y\": 216}}",
+   "expected": {
+    "start": [
+     173,
+     216
+    ],
+    "end": [
+     363,
+     216
+    ]
+   }
+  },
+  {
+   "file": "drag",
+   "task": "drag",
+   "line": 85,
+   "raw_answer": "{\"start\": {\"x\": 846, \"y\": 216}, \"end\": {\"x\": 206, \"y\": 216}}",
+   "expected": {
+    "start": [
+     846,
+     216
+    ],
+    "end": [
+     206,
+     216
+    ]
+   }
+  },
+  {
+   "file": "drag",
+   "task": "drag",
+   "line": 86,
+   "raw_answer": "{\"start\": {\"x\": 262, \"y\": 216}, \"end\": {\"x\": 842, \"y\": 216}}",
+   "expected": {
+    "start": [
+     262,
+     216
+    ],
+    "end": [
+     842,
+     216
+    ]
+   }
+  },
+  {
+   "file": "drag",
+   "task": "drag",
+   "line": 92,
+   "raw_answer": "{\"start\": {\"x\": 328, \"y\": 159}, \"end\": {\"x\": 233, \"y\": 159}}",
+   "expected": {
+    "start": [
+     328,
+     159
+    ],
+    "end": [
+     233,
+     159
+    ]
+   }
+  },
+  {
+   "file": "drag",
+   "task": "drag",
+   "line": 93,
+   "raw_answer": "{\"start\": {\"x\": 879, \"y\": 159}, \"end\": {\"x\": 939, \"y\": 159}}",
+   "expected": {
+    "start": [
+     879,
+     159
+    ],
+    "end": [
+     939,
+     159
+    ]
+   }
+  },
+  {
+   "file": "drag",
+   "task": "drag",
+   "line": 125,
+   "raw_answer": "{\"start\": {\"x\": 700, \"y\": 22}, \"end\": {\"x\": 333, \"y\": 22}}",
+   "expected": {
+    "start": [
+     700,
+     22
+    ],
+    "end": [
+     333,
+     22
+    ]
+   }
+  },
+  {
+   "file": "drag",
+   "task": "drag",
+   "line": 143,
+   "raw_answer": "{\"start\": {\"x\": 114, \"y\": 159}, \"end\": {\"x\": 360, \"y\": 159}}",
+   "expected": {
+    "start": [
+     114,
+     159
+    ],
+    "end": [
+     360,
+     159
+    ]
+   }
+  },
+  {
+   "file": "drag",
+   "task": "drag",
+   "line": 153,
+   "raw_answer": "{\"start\": {\"x\": 112, \"y\": 280}, \"end\": {\"x\": 112, \"y\": 186}}",
+   "expected": {
+    "start": [
+     112,
+     280
+    ],
+    "end": [
+     112,
+     186
+    ]
+   }
+  },
+  {
+   "file": "drag",
+   "task": "drag",
+   "line": 185,
+   "raw_answer": "{\"start\": {\"x\": 178, \"y\": 217}, \"end\": {\"x\": 280, \"y\": 217}}",
+   "expected": {
+    "start": [
+     178,
+     217
+    ],
+    "end": [
+     280,
+     217
+    ]
+   }
+  },
+  {
+   "file": "drag",
+   "task": "drag",
+   "line": 194,
+   "raw_answer": "{\"start\": {\"x\": 35, \"y\": 159}, \"end\": {\"x\": 182, \"y\": 182}}",
+   "expected": {
+    "start": [
+     35,
+     159
+    ],
+    "end": [
+     182,
+     182
+    ]
+   }
+  },
+  {
+   "file": "drag",
+   "task": "drag",
+   "line": 211,
+   "raw_answer": "{\"start\": {\"x\": 824, \"y\": 216}, \"end\": {\"x\": 895, \"y\": 216}}",
+   "expected": {
+    "start": [
+     824,
+     216
+    ],
+    "end": [
+     895,
+     216
+    ]
+   }
+  },
+  {
+   "file": "drag",
+   "task": "drag",
+   "line": 246,
+   "raw_answer": "{\"start\": {\"x\": 888, \"y\": 221}, \"end\": {\"x\": 223, \"y\": 221}}",
+   "expected": {
+    "start": [
+     888,
+     221
+    ],
+    "end": [
+     223,
+     221
+    ]
+   }
+  },
+  {
+   "file": "drag",
+   "task": "drag",
+   "line": 266,
+   "raw_answer": "{\"start\": {\"x\": 817, \"y\": 159}, \"end\": {\"x\": 620, \"y\": 159}}",
+   "expected": {
+    "start": [
+     817,
+     159
+    ],
+    "end": [
+     620,
+     159
+    ]
+   }
+  },
+  {
+   "file": "drag",
+   "task": "drag",
+   "line": 270,
+   "raw_answer": "{\"start\": {\"x\": 778, \"y\": 161}, \"end\": {\"x\": 928, \"y\": 161}}",
+   "expected": {
+    "start": [
+     778,
+     161
+    ],
+    "end": [
+     928,
+     161
+    ]
+   }
+  },
+  {
+   "file": "drag",
+   "task": "drag",
+   "line": 296,
+   "raw_answer": "{\"start\": {\"x\": 956, \"y\": 160}, \"end\": {\"x\": 221, \"y\": 160}}",
+   "expected": {
+    "start": [
+     956,
+     160
+    ],
+    "end": [
+     221,
+     160
+    ]
+   }
+  }
+ ]
+}

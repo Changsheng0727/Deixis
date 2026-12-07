@@ -1,0 +1,763 @@
+[
+ {
+  "id": "editor-en-desktop-light",
+  "app": "editor",
+  "lang": "en",
+  "viewport": "desktop",
+  "theme": "light",
+  "image": "/samples/editor-en-desktop-light.webp",
+  "size": [
+   1280,
+   800
+  ],
+  "chips": [
+   {
+    "task": "click",
+    "instruction": "Hit UTF-8",
+    "target": [
+     1139,
+     778,
+     1186,
+     798
+    ]
+   },
+   {
+    "task": "box",
+    "instruction": "Place a box over models",
+    "target": [
+     52,
+     472,
+     255,
+     496
+    ]
+   },
+   {
+    "task": "click",
+    "instruction": "Go ahead and click src",
+    "absent": true
+   }
+  ]
+ },
+ {
+  "id": "sheet-tr-desktop-dark",
+  "app": "sheet",
+  "lang": "tr",
+  "viewport": "desktop",
+  "theme": "dark",
+  "image": "/samples/sheet-tr-desktop-dark.webp",
+  "size": [
+   1280,
+   800
+  ],
+  "chips": [
+   {
+    "task": "click",
+    "instruction": "Formüller aç",
+    "target": [
+     259,
+     50,
+     344,
+     80
+    ]
+   },
+   {
+    "task": "box",
+    "instruction": "M öğesini çerçeve içine al",
+    "target": [
+     1103,
+     158,
+     1192,
+     181
+    ]
+   },
+   {
+    "task": "drag",
+    "instruction": "H sütununun kenarlığı öğesini L sütununa taşımanı istiyorum",
+    "dragStart": [
+     746,
+     158,
+     750,
+     181
+    ],
+    "dragEnd": [
+     1015,
+     158,
+     1103,
+     181
+    ]
+   },
+   {
+    "task": "click",
+    "instruction": "Hemen 17 öğesine tıkla",
+    "absent": true
+   }
+  ]
+ },
+ {
+  "id": "editor-de-mobile-light",
+  "app": "editor",
+  "lang": "de",
+  "viewport": "mobile",
+  "theme": "light",
+  "image": "/samples/editor-de-mobile-light.webp",
+  "size": [
+   780,
+   1688
+  ],
+  "chips": [
+   {
+    "task": "click",
+    "instruction": "Wähl „Probleme“ aus",
+    "target": [
+     104,
+     1342,
+     257,
+     1404
+    ]
+   },
+   {
+    "task": "box",
+    "instruction": "„0 Fehler“ umranden",
+    "target": [
+     128,
+     1645,
+     249,
+     1685
+    ]
+   },
+   {
+    "task": "click",
+    "instruction": "Bitte klicke auf „api.py:48 Zeile zu lang (96 Zeichen)“",
+    "absent": true
+   }
+  ]
+ },
+ {
+  "id": "sheet-ja-fullhd-light",
+  "app": "sheet",
+  "lang": "ja",
+  "viewport": "fullhd",
+  "theme": "light",
+  "image": "/samples/sheet-ja-fullhd-light.webp",
+  "size": [
+   1920,
+   1080
+  ],
+  "chips": [
+   {
+    "task": "click",
+    "instruction": "Aを押して",
+    "target": [
+     44,
+     158,
+     161,
+     181
+    ]
+   },
+   {
+    "task": "box",
+    "instruction": "「賃料」を枠で囲って",
+    "target": [
+     44,
+     238,
+     161,
+     265
+    ]
+   },
+   {
+    "task": "drag",
+    "instruction": "B列の境界線をG列までドラッグしてもらえる？",
+    "dragStart": [
+     274,
+     158,
+     278,
+     181
+    ],
+    "dragEnd": [
+     748,
+     158,
+     865,
+     181
+    ]
+   },
+   {
+    "task": "click",
+    "instruction": "14を見つけて押して",
+    "absent": true
+   }
+  ]
+ },
+ {
+  "id": "editor-ko-desktop-dark",
+  "app": "editor",
+  "lang": "ko",
+  "viewport": "desktop",
+  "theme": "dark",
+  "image": "/samples/editor-ko-desktop-dark.webp",
+  "size": [
+   1280,
+   800
+  ],
+  "chips": [
+   {
+    "task": "click",
+    "instruction": "포트 열어 주세요",
+    "target": [
+     495,
+     587,
+     537,
+     618
+    ]
+   },
+   {
+    "task": "box",
+    "instruction": "디버그 버튼을 상자로 감싸 줘",
+    "target": [
+     1208,
+     38,
+     1236,
+     66
+    ]
+   },
+   {
+    "task": "drag",
+    "instruction": "'scripts' 항목을 'models' 위로 드래그해 봐",
+    "dragStart": [
+     52,
+     238,
+     255,
+     262
+    ],
+    "dragEnd": [
+     52,
+     290,
+     255,
+     314
+    ]
+   },
+   {
+    "task": "click",
+    "instruction": "app.py 클릭",
+    "absent": true
+   }
+  ]
+ },
+ {
+  "id": "sheet-zh-mobile-light",
+  "app": "sheet",
+  "lang": "zh",
+  "viewport": "mobile",
+  "theme": "light",
+  "image": "/samples/sheet-zh-mobile-light.webp",
+  "size": [
+   780,
+   1688
+  ],
+  "chips": [
+   {
+    "task": "click",
+    "instruction": "选共享",
+    "target": [
+     580,
+     17,
+     684,
+     77
+    ]
+   },
+   {
+    "task": "box",
+    "instruction": "把预算圈出来",
+    "target": [
+     196,
+     1567,
+     296,
+     1627
+    ]
+   },
+   {
+    "task": "drag",
+    "instruction": "拖动D列的边线到B列",
+    "dragStart": [
+     776,
+     244,
+     780,
+     290
+    ],
+    "dragEnd": [
+     261,
+     244,
+     434,
+     290
+    ]
+   },
+   {
+    "task": "click",
+    "instruction": "10，帮我点一下",
+    "absent": true
+   }
+  ]
+ },
+ {
+  "id": "editor-ru-desktop-light",
+  "app": "editor",
+  "lang": "ru",
+  "viewport": "desktop",
+  "theme": "light",
+  "image": "/samples/editor-ru-desktop-light.webp",
+  "size": [
+   1280,
+   800
+  ],
+  "chips": [
+   {
+    "task": "click",
+    "instruction": "Щёлкните по «models.py»",
+    "target": [
+     518,
+     0,
+     688,
+     30
+    ]
+   },
+   {
+    "task": "box",
+    "instruction": "Рамка вокруг значка «Отладка»",
+    "target": [
+     1208,
+     38,
+     1236,
+     66
+    ]
+   },
+   {
+    "task": "drag",
+    "instruction": "Перетащите элемент «static» выше «model_user.py» и отпустите",
+    "dragStart": [
+     52,
+     290,
+     255,
+     314
+    ],
+    "dragEnd": [
+     52,
+     82,
+     255,
+     106
+    ]
+   },
+   {
+    "task": "click",
+    "instruction": "Теперь нажмите «Порты»",
+    "absent": true
+   }
+  ]
+ },
+ {
+  "id": "sheet-en-mobile-dark",
+  "app": "sheet",
+  "lang": "en",
+  "viewport": "mobile",
+  "theme": "dark",
+  "image": "/samples/sheet-en-mobile-dark.webp",
+  "size": [
+   780,
+   1688
+  ],
+  "chips": [
+   {
+    "task": "click",
+    "instruction": "Hit Save",
+    "target": [
+     259,
+     19,
+     315,
+     75
+    ]
+   },
+   {
+    "task": "box",
+    "instruction": "Could you box 7?",
+    "target": [
+     0,
+     628,
+     88,
+     682
+    ]
+   },
+   {
+    "task": "drag",
+    "instruction": "Could you drag the border of column C to column B?",
+    "dragStart": [
+     603,
+     244,
+     607,
+     290
+    ],
+    "dragEnd": [
+     261,
+     244,
+     434,
+     290
+    ]
+   },
+   {
+    "task": "click",
+    "instruction": "Hit 3,100",
+    "absent": true
+   }
+  ]
+ },
+ {
+  "id": "email-en-desktop-light",
+  "app": "email",
+  "lang": "en",
+  "viewport": "desktop",
+  "theme": "light",
+  "image": "/samples/email-en-desktop-light.webp",
+  "size": [
+   1280,
+   800
+  ],
+  "chips": [
+   {
+    "task": "click",
+    "instruction": "Hit Delete",
+    "target": [
+     1240,
+     192,
+     1268,
+     220
+    ]
+   },
+   {
+    "task": "box",
+    "instruction": "Outline Trash",
+    "target": [
+     8,
+     284,
+     211,
+     314
+    ]
+   },
+   {
+    "task": "click",
+    "instruction": "Hit 4",
+    "absent": true
+   }
+  ]
+ },
+ {
+  "id": "shop-tr-desktop-light",
+  "app": "shop",
+  "lang": "tr",
+  "viewport": "desktop",
+  "theme": "light",
+  "image": "/samples/shop-tr-desktop-light.webp",
+  "size": [
+   1280,
+   800
+  ],
+  "chips": [
+   {
+    "task": "click",
+    "instruction": "Aksesuar seç",
+    "target": [
+     8,
+     403,
+     211,
+     433
+    ]
+   },
+   {
+    "task": "box",
+    "instruction": "Başa dön butonunu kutuyla seç",
+    "target": [
+     1062,
+     772,
+     1090,
+     800
+    ]
+   },
+   {
+    "task": "drag",
+    "instruction": "USB-C Çoklayıcı ürünü öğesini tut, sepete üzerine bırak",
+    "dragStart": [
+     769,
+     416,
+     993,
+     432
+    ],
+    "dragEnd": [
+     1110,
+     8,
+     1196,
+     38
+    ]
+   },
+   {
+    "task": "click",
+    "instruction": "5 seçeneğine tıklayın",
+    "absent": true
+   }
+  ]
+ },
+ {
+  "id": "settings-de-desktop-light",
+  "app": "settings",
+  "lang": "de",
+  "viewport": "desktop",
+  "theme": "light",
+  "image": "/samples/settings-de-desktop-light.webp",
+  "size": [
+   1280,
+   800
+  ],
+  "chips": [
+   {
+    "task": "click",
+    "instruction": "Öffne Ton",
+    "target": [
+     8,
+     184,
+     211,
+     214
+    ]
+   },
+   {
+    "task": "box",
+    "instruction": "Sprache umranden",
+    "target": [
+     8,
+     408,
+     211,
+     438
+    ]
+   },
+   {
+    "task": "drag",
+    "instruction": "Nimm den Regler für Klingellautstärke und ziehe es auf 20 %",
+    "dragStart": [
+     561,
+     380,
+     701,
+     396
+    ],
+    "dragEnd": [
+     561,
+     380,
+     701,
+     396
+    ]
+   },
+   {
+    "task": "click",
+    "instruction": "Klicken Sie auf Klein",
+    "absent": true
+   }
+  ]
+ },
+ {
+  "id": "calendar-en-mobile-light",
+  "app": "calendar",
+  "lang": "en",
+  "viewport": "mobile",
+  "theme": "light",
+  "image": "/samples/calendar-en-mobile-light.webp",
+  "size": [
+   780,
+   1688
+  ],
+  "chips": [
+   {
+    "task": "click",
+    "instruction": "Go to 28",
+    "target": [
+     0,
+     983,
+     110,
+     1172
+    ]
+   },
+   {
+    "task": "box",
+    "instruction": "Box the 30 element",
+    "target": [
+     223,
+     983,
+     333,
+     1172
+    ]
+   },
+   {
+    "task": "drag",
+    "instruction": "Drag the event 'Lunch with Anna' to day 29",
+    "dragStart": [
+     567,
+     453,
+     660,
+     489
+    ],
+    "dragEnd": [
+     112,
+     983,
+     221,
+     1172
+    ]
+   },
+   {
+    "task": "click",
+    "instruction": "Please click New event",
+    "absent": true
+   }
+  ]
+ },
+ {
+  "id": "shop-de-mobile-light",
+  "app": "shop",
+  "lang": "de",
+  "viewport": "mobile",
+  "theme": "light",
+  "image": "/samples/shop-de-mobile-light.webp",
+  "size": [
+   780,
+   1688
+  ],
+  "chips": [
+   {
+    "task": "click",
+    "instruction": "Drücke Auf Lager",
+    "target": [
+     356,
+     192,
+     534,
+     248
+    ]
+   },
+   {
+    "task": "box",
+    "instruction": "Ziehe ein Rechteck um 5",
+    "target": [
+     344,
+     1565,
+     400,
+     1621
+    ]
+   },
+   {
+    "task": "drag",
+    "instruction": "Zieh das Produkt 'LED-Streifen' rüber in den Warenkorb",
+    "dragStart": [
+     426,
+     904,
+     730,
+     940
+    ],
+    "dragEnd": [
+     375,
+     17,
+     612,
+     77
+    ]
+   },
+   {
+    "task": "click",
+    "instruction": "2 anklicken",
+    "absent": true
+   }
+  ]
+ },
+ {
+  "id": "email-tr-mobile-light",
+  "app": "email",
+  "lang": "tr",
+  "viewport": "mobile",
+  "theme": "light",
+  "image": "/samples/email-tr-mobile-light.webp",
+  "size": [
+   780,
+   1688
+  ],
+  "chips": [
+   {
+    "task": "click",
+    "instruction": "Arşiv seç",
+    "target": [
+     240,
+     246,
+     349,
+     302
+    ]
+   },
+   {
+    "task": "box",
+    "instruction": "Sil simgesini kutula",
+    "target": [
+     700,
+     1009,
+     756,
+     1065
+    ]
+   },
+   {
+    "task": "click",
+    "instruction": "Zeynep Arslan Uçuş bilgileri 07:58 öğesini işaretle",
+    "absent": true
+   }
+  ]
+ },
+ {
+  "id": "calendar-tr-desktop-light",
+  "app": "calendar",
+  "lang": "tr",
+  "viewport": "desktop",
+  "theme": "light",
+  "image": "/samples/calendar-tr-desktop-light.webp",
+  "size": [
+   1280,
+   800
+  ],
+  "chips": [
+   {
+    "task": "click",
+    "instruction": "Ay butonuna bas",
+    "target": [
+     126,
+     50,
+     168,
+     80
+    ]
+   },
+   {
+    "task": "box",
+    "instruction": "Gün öğesini kutuyla vurgula",
+    "target": [
+     12,
+     50,
+     63,
+     80
+    ]
+   },
+   {
+    "task": "drag",
+    "instruction": "'Konser' etkinliği öğesini 6. güne taşır mısın?",
+    "dragStart": [
+     768,
+     396,
+     867,
+     414
+    ],
+    "dragEnd": [
+     872,
+     108,
+     980,
+     240
+    ]
+   },
+   {
+    "task": "click",
+    "instruction": "10:00 Görüşme: ön yüz geliştirici kısmına basınız",
+    "absent": true
+   }
+  ]
+ }
+]

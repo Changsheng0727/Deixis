@@ -1,0 +1,363 @@
+sources:
+  - name: os_atlas
+    title: OS-Atlas-data
+    repo_id: OS-Copilot/OS-Atlas-data
+    revision: e3a4c90c5f6129c25efdaa0671b08a11f7cb8f3f
+    file_patterns:
+      - "desktop_domain/linux_splited.json"
+      - "desktop_domain/linux_images.zip"
+      - "desktop_domain/macos_splited.json"
+      - "desktop_domain/macos_images.zip"
+      - "README.md"
+    license: Apache-2.0
+    roles: [boxes]
+    adapter: os_atlas
+
+  - name: jedi
+    title: Jedi (OSWorld-G training data)
+    repo_id: xlangai/Jedi
+    revision: daf52f7a943211191ddc23e28ecbc2cfc5cd40de
+    file_patterns:
+      - "datasets/layout/os_layout_v1_grounding/*.jsonl"
+      - "images/os_layout_data/**"
+      - "README.md"
+    license: Apache-2.0
+    roles: [boxes]
+    adapter: jedi
+
+  - name: agentnet
+    title: AgentNet / OpenCUA
+    repo_id: xlangai/AgentNet
+    revision: d76ee50a63fad81cfdbe576416757d7c2091ed50
+    file_patterns:
+      - "agentnet_*.jsonl"
+      - "README.md"
+    supplemental:
+      repo_id: sujr/autogui-agentnet
+      revision: 75facb0e15d9bff3228a554c23d20ce5b001495b
+      file_patterns: ["data/*.parquet"]
+    license: MIT
+    roles: [boxes, guide]
+    adapter: agentnet
+
+  - name: aria_ui
+    title: Aria-UI (corrected files)
+    repo_id: Aria-UI/Aria-UI_Data
+    revision: 459c849ec0d5fd1822439f431941ebc46967533e
+    file_patterns:
+      - "desktop/aria_ui_desktop_fix*.json"
+      - "desktop/screenshots_fix*.zip"
+      - "README.md"
+    license: Apache-2.0
+    roles: [boxes]
+    adapter: aria_ui
+
+  - name: groundcua
+    title: GroundCUA
+    repo_id: ServiceNow/GroundCUA
+    revision: 5d6845b0116029d46ec762e734701c5b8ce207c3
+    file_patterns:
+      - "data/**/*.json"
+      - "README.md"
+    # A unit is one screenshot with its records: data/<App>/<sha>.json and
+    # images/<App>/<sha>.png, 51,175 one-to-one pairs at the pinned revision. A JSON
+    # holds 62 records on average (1,041,479,485 bytes at 327 bytes per record,
+    # measured on 60 files on 2026-12-05).
+    units:
+      annotation: "data/(?P<unit>.+)\\.json"
+      image: "images/(?P<unit>.+)\\.png"
+      records_per_image: 62
+    fetch_missing_images: true
+    license: 'HF card MIT; GitHub README "research and educational purposes only" (conflict unresolved)'
+    roles: [boxes]
+    adapter: groundcua
+
+  - name: click_100k
+    title: Click-100k
+    repo_id: mlfoundations/Click-100k
+    revision: f728db8f1dab96b09f8042c309fffb810f8e19e7
+    file_patterns:
+      - "data/train-0000?-of-00064.parquet"
+      - "data/train-0001?-of-00064.parquet"
+      - "data/train-0002?-of-00064.parquet"
+      - "data/train-00030-of-00064.parquet"
+      - "data/train-00031-of-00064.parquet"
+      - "README.md"
+    license: No license stated; instructions partly generated with Claude 3.7 Sonnet
+    roles: [boxes]
+    adapter: click_100k
+
+  - name: scalecua
+    title: ScaleCUA-Data
+    repo_id: OpenGVLab/ScaleCUA-Data
+    revision: 6e1f1d3e247048c61d9d88bfa66730a3a9c75280
+    file_patterns:
+      - "annotations/*grounding*.jsonl"
+      - "README.md"
+    archive_group_pattern: "data/(data_\\d+/[^/]+)\\.tar\\.gz\\.part-\\d+"
+    license: No license stated; Claude 3.7 annotation
+    roles: [boxes]
+    adapter: scalecua
+    notes: "Images ship as split tars data/<date>/<platform>.tar.gz.part-NNN (1.07 TB total, 54 tars over 18 dates and 11 platform stems: ubuntu, windows, android, Android, iphone, mac, web, web_25k, web_canvas, windows_augment*, windows_data_*; members <stem>/images/<image> or <stem>/<image>, verified by streaming tar heads on 2026-12-06). hf_job processes one (date, platform) group at a time: download that tar's parts plus the grounding annotations whose images it holds (action_grounding click points and internvl_grounding boxes; windows crop/human/sub, iphone white/human, android filter and mac human variants map to their platform tar; the 4 windows_paste files of 20250616 have no tar of their own and are skipped), join, extract, normalize, delete. Groups run in a seeded shuffle so a candidate-limited build samples all platforms instead of the earliest dates. 144 grounding annotation files, 1,803,119 lines counted on 2026-12-06 (926,070 action + 877,049 internvl); 903 GB of tars plus 0.94 GB of annotations to download. Peak disk is the largest group, data_20250421/web at 102.7 GB compressed. The adapter resolves each annotation image to the extracted member by path suffix; the 2026-12-05 run resolved 24 images because extraction lands under data/<date>/ while the adapter looked for <platform>/ at the root."
+
+  - name: autogui
+    title: AutoGUI-v1-702k
+    repo_id: AutoGUI/AutoGUI-v1-702k
+    revision: 937c77379af0500ea36419b95473615eb0b83489
+    file_patterns:
+      - "data/train-0000?-of-00277.parquet"
+      - "data/train-0001?-of-00277.parquet"
+      - "README.md"
+    license: CC-BY-4.0
+    roles: [functional]
+    adapter: autogui
+
+  - name: dragon
+    title: DragOn (Hcompany)
+    repo_id: Hcompany/DragOn
+    revision: 3451c1fc3543c18fc3361a32bfe1f12cc69b64b5
+    file_patterns:
+      - "train/slider.tar"
+      - "README.md"
+    exclude_patterns:
+      - "eval/**"
+    license: Apache-2.0
+    roles: [drag]
+    adapter: dragon
+
+  - name: gui_drag
+    title: GUI-Drag-dataset (osunlp)
+    repo_id: osunlp/GUI-Drag-dataset
+    revision: 54b9aebb2f54aa6ddf3646edb33ff8844b5011fb
+    file_patterns:
+      - "data_resized.json"
+      - "images_resized.zip"
+      - "README.md"
+    license: Apache-2.0
+    roles: [drag]
+    adapter: gui_drag
+
+  - name: android_control
+    title: AndroidControl
+    gcs:
+      bucket: gs://gresearch/android_control
+      https_base: https://storage.googleapis.com/gresearch/android_control
+      file_patterns:
+        - "android_control-*-of-00020"
+        - "splits.json"
+        - "test_subsplits.json"
+      download_method: "HTTPS GET per object from https_base, or gsutil -m cp -r gs://gresearch/android_control; 20 GZIP TFRecord shards, about 50 GB total"
+    license: Apache-2.0 (confirmed at the source README)
+    roles: [guide]
+    adapter: android_control
+    notes: "No official Hub repo (google-research-datasets/AndroidControl returns HTTP 401). Hub mirrors checked 2026-12-05: smolagents/android-control (15283 rows, most downloaded, no license stated, derivative conversion), reece124/android_control, leosltl/Android-Control and others, all unofficial. Official GCS source kept."
+
+  - name: android_control_curated
+    title: AndroidControl-Curated
+    repo_id: batwBMW/AndroidControl_Curated
+    revision: 62aeecdcafa4097d340c5a4389690a5f14e938ed
+    file_patterns:
+      - "android_control_low.tar.gz"
+      - "android_control_images.tar.gz"
+      - "benchmark_resource/android_control_low_bbox.json"
+      - "README.md"
+    exclude_patterns:
+      - "android_control_high.tar.gz"
+      - "benchmark_resource/android_control_high*"
+    license: No license stated
+    roles: [guide]
+    adapter: android_control_curated
+
+  - name: gui_odyssey
+    title: GUIOdyssey
+    repo_id: hflqf88888/GUIOdyssey
+    revision: 61632d0f3f4d51d7e9561ce4f84347dd06b2019d
+    file_patterns:
+      - "annotations/*.json"
+      - "splits/app_split.json"
+      - "README.md"
+    # A unit is one episode: annotations/<episode>.json and its screenshots in the
+    # OpenGVLab mirror, screenshots/data_N/<episode>_<step>.png (6,596 train episodes
+    # with 101,336 screenshots). 0.745 records per screenshot, measured on 120 train
+    # episodes on 2026-12-05. Units are limited to the train list of splits/app_split.json.
+    units:
+      annotation: "annotations/(?P<unit>[^/]+)\\.json"
+      image: "screenshots/[^/]+/(?P<unit>[^_]+)_\\d+\\.png"
+      records_per_image: 0.745
+      train_split: "splits/app_split.json"
+    fetch_missing_images: true
+    image_repo_id: OpenGVLab/GUI-Odyssey
+    image_revision: 71e0e7e2d169c642e7a99c264d82ffecadf67889
+    license: CC-BY-4.0
+    roles: [boxes, guide]
+    adapter: gui_odyssey
+    notes: "Screenshots live in the OpenGVLab mirror as loose files screenshots/data_0..data_99/<episode>_<step>.png (118,791 PNGs, verified via the API 2026-12-05); the adapter bulk-downloads the needed files per run. OpenGVLab covers 7,735 of the 8,334 hflqf88888 annotation episodes; the remaining 599 episodes have no screenshots and their records are dropped. The hflqf88888 repo itself only ships screenshots as 10 GB split zips."
+
+  - name: hcompany_trajectories
+    title: Hcompany/trajectories
+    repo_id: Hcompany/trajectories
+    revision: ede2a362c99ddba0d03f439c47a0b8fea6abae22
+    file_patterns:
+      - "data/index.json"
+      - "data/t/*.json"
+      - "README.md"
+    # A unit is one trajectory: data/t/<id>.json and its step images in img/<id>/
+    # (3,145 trajectories with images). 0.546 records per image, measured on 60
+    # trajectories on 2026-12-05.
+    units:
+      annotation: "data/t/(?P<unit>[^/]+)\\.json"
+      image: "img/(?P<unit>[^/]+)/[^/]+"
+      records_per_image: 0.546
+    fetch_missing_images: true
+    license: Apache-2.0; usefulness unverified
+    roles: [guide]
+    adapter: hcompany_trajectories
+
+  - name: cagui
+    title: CAGUI (AgentCPM-GUI grounding)
+    repo_id: openbmb/CAGUI
+    revision: f451ec02da2a470060f547b2bf6a2cadd40851b4
+    file_patterns:
+      - "CAGUI_grounding/code/cap.jsonl"
+      - "CAGUI_grounding/images/cap/**"
+      - "README.md"
+    license: CC-BY-NC-4.0
+    roles: [boxes]
+    adapter: cagui
+    notes: "cap.jsonl is 1,500 bbox2function rows (zh function descriptions with abs_position pixel boxes); ocr.jsonl (1,500 bbox2text) is excluded. No text2point rows exist at the pinned revision. Screen size is derived per row from abs_position/rel_position (verified against the real image bytes: 1220x2712 for cap/0.jpeg)."
+
+  - name: videogui_action
+    title: VideoGUI-Action
+    repo_id: VideoGUI/VideoGUI-Action
+    revision: 0a8110739acf4c766d4d55c9672cb38d1d9bfcbd
+    file_patterns:
+      - "data/action-*.parquet"
+      - "README.md"
+    license: No license stated
+    roles: [boxes, drag]
+    adapter: videogui_action
+    notes: "2,572 desktop pro-app action rows (split action). Click rows become point records, drag rows drag records; type and scroll rows have no target and are skipped. Positions are absolute pixels on the embedded screenshot_start image."
+
+  - name: grounding_anything
+    title: Grounding-Anything-GUI
+    repo_id: Miaosen/Grounding-Anything-GUI
+    revision: 8419876f6563e0ea365af5fca26943a3fcf998b3
+    file_patterns:
+      - "train.zip"
+      - "README.md"
+    license: Apache-2.0
+    roles: [boxes, drag]
+    adapter: grounding_anything
+    notes: "Single 38 GB train.zip holding train/metadata.jsonl (100,000 rows) plus train/<uuid>.png|jpg images (member list verified by range-reading the zip directory on 2026-12-06). Rows carry prompt, a pyautogui response with x1..y15 placeholders and an absolute-pixel coordinate_map; moveTo+dragTo rows become drags, click rows (any button) become points, everything else is skipped. Annotation provenance is undocumented; dedupe against other sources before mixing."
+
+  - name: gta1_grounding
+    title: GTA1 grounding data (Salesforce)
+    repo_id: Salesforce/grounding_dataset
+    revision: 0bf2eb71734353da92f137f8b26e27c2f75efcfc
+    file_patterns:
+      - "data/train-*.parquet"
+      - "README.md"
+    license: CC-BY-NC-SA-4.0 per the GTA1 repo README (the HF card states none)
+    roles: [boxes]
+    adapter: gta1_grounding
+    notes: "70,688 rows aggregating Aria-UI, OmniACT, WidgetCaption, UI-Vision and OS-Atlas with a cleaned bbox format; instruction plus pixel bbox on the embedded image. Overlaps aria_ui and OS-Atlas already in this manifest; the deduper drops cross-source duplicates."
+
+  - name: waveui
+    title: Wave-UI 25k (agentsea)
+    repo_id: agentsea/wave-ui-25k
+    revision: 1b77b749cb4c9936f35838ed8cb0f1b69957ad08
+    file_patterns:
+      - "data/train-*.parquet"
+      - "README.md"
+    license: Compilation license with per-image source licenses (LICENSE.md in the repo)
+    roles: [boxes]
+    adapter: waveui
+    notes: "24,978 curated web/mobile/desktop element rows with embedded images and pixel bboxes. The raw instruction column is noisy type text, so the element name is the instruction (description as fallback). The language column maps to ISO codes (German, Chinese, Korean and more appear in the first 100 viewer rows)."
+
+  - name: showui_desktop
+    title: ShowUI-desktop
+    repo_id: showlab/ShowUI-desktop
+    revision: 0d190dfee8ca2cb24f1a7157f8bdde52845d5348
+    file_patterns:
+      - "data/train-*.parquet"
+      - "README.md"
+    license: No license stated
+    roles: [boxes]
+    adapter: showui_desktop
+    notes: "7,496 desktop rows with embedded images; bbox and point are normalized 0-1 and scaled by the decoded image size (bbox kept, the point is its near-center). Each element ships four instruction styles (original, appearance, spatial, situational; GPT-4o augmented per the README), one record per row."
+
+  - name: os_genesis_mobile
+    title: OS-Genesis mobile data
+    repo_id: OS-Copilot/OS-Genesis-mobile-data
+    revision: 872b66a76210a43fca7c15c2b160c31829e9dc52
+    file_patterns:
+      - "os_genesis_*_training_data.jsonl"
+      - "os_genesis_mobile_screenshots.zip"
+      - "README.md"
+    license: MIT
+    roles: [guide]
+    adapter: os_genesis_mobile
+    notes: "51,114 agent steps (aw + ac jsonl) with conversations; screenshots in the zip under os_genesis_mobile_screenshots/<uuid>.png, 1080x2400 (verified by range-reading one member on 2026-12-06). Only click and long_press steps with a Low-level thought are kept: the thought is the instruction, the action x/y the point. open_app, type, scroll and other action types carry no pointing target and are skipped."
+
+  - name: rico_widget
+    title: RICO WidgetCaptioning (bevaya)
+    repo_id: bevaya/RICO-WidgetCaptioning
+    revision: 6ec57b56bebd722b9c646c78d0f34e1199b6d7a9
+    file_patterns:
+      - "data/train-*.parquet"
+      - "README.md"
+    license: CC-BY-4.0
+    roles: [boxes]
+    adapter: rico_widget
+    notes: "48,325 human widget captions over RICO screens (train shards only). Each row is one element with a normalized bbox and several captions; one record per caption, bbox scaled by the decoded image size."
+
+  - name: rico_refexp
+    title: RICO referring expressions (ivelin)
+    repo_id: ivelin/rico_refexp_combined
+    revision: 89a10374941b0e80d75ae00ad6ca81d7b67e33ac
+    file_patterns:
+      - "data/train-*.parquet"
+      - "README.md"
+    license: '"cc", variant not specified on the card'
+    roles: [boxes]
+    adapter: rico_refexp
+    notes: "397,187 synthetic referring expressions over RICO screens (train shards only): prompt plus a normalized target_bounding_box, scaled by the decoded image size. Templated language; the instruction filter applies."
+
+  - name: omniact
+    title: OmniACT (Writer)
+    repo_id: Writer/omniact
+    revision: 5e4bcb26745afc8d58ba9519ea9c9fb832386d26
+    file_patterns:
+      - "train.json"
+      - "data.zip"
+      - "README.md"
+    license: MIT
+    roles: [boxes]
+    adapter: omniact
+    notes: "Train split only (6,788 tasks). data.zip holds data/tasks/<platform>/<app>/task_<screen>.<n>.txt (Task line plus pyautogui Output Script), data/data/.../screenN.png|screen_N.png screens and data/metadata/.../boxes/.../screenN_boxes.json|screen_N.json element boxes (layout verified by range-reading the zip on 2026-12-06; the paths inside train.json do not match the zip member names, so screens and boxes are resolved by app directory and screen number from the task filename). The instruction is the Task line; the target is the smallest valid element box containing the first pyautogui coordinate."
+
+benchmarks:
+  - name: screenspot_v2
+    repo_id: OS-Copilot/ScreenSpot-v2
+    revision: 5efbb1f1b5463a575f2eb7bc30fe29e49c15f93c
+    file_patterns: ["screenspotv2_image.zip"]
+  - name: screenspot_pro
+    repo_id: likaixin/ScreenSpot-Pro
+    revision: 210e78d3844251110bff86c95835ebd37a6930fa
+    file_patterns: ["images/**"]
+  - name: osworld_g
+    repo_id: MMInstruction/OSWorld-G
+    revision: e387cfda6fbc69a98034decb2f6f52552883d3cc
+    file_patterns: ["data/*.parquet"]
+  - name: venusbench_gd
+    repo_id: inclusionAI/VenusBench-GD
+    revision: 7e5714566f912203c9989b06ef4c08bdf913e3fa
+    file_patterns: ["images/**"]
+  - name: gui_perturbed
+    repo_id: figai/GUI-Perturbed
+    revision: 727c857bcf7cf3b4077773aefd6e3ab8295c0ed7
+    file_patterns: ["data/*.parquet"]
+  - name: dragon_eval
+    repo_id: Hcompany/DragOn
+    revision: 3451c1fc3543c18fc3361a32bfe1f12cc69b64b5
+    file_patterns: ["eval/**"]
