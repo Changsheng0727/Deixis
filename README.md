@@ -14,6 +14,26 @@
 <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-blue" alt="License"></a>
 </p>
 
+<p align="center"><img src="assets/comparison.png" width="760" alt="DeixisBench scores of Deixis and open GUI models from 4B to 32B on click, box, drag and refusal"></p>
+<p align="center"><sub>DeixisBench v2, refusal prompt, 600-item subsets per task. Deixis-4B boxes and drags better than every open model we tested, including models up to 32B.</sub></p>
+
+<table>
+<tr>
+<td align="center"><img src="assets/live-click-shop-tr.gif" width="380" alt="Deixis clicks a product in a Turkish shop"><br><sub>Click, Turkish shop</sub></td>
+<td align="center"><img src="assets/live-box-sheet-ja.gif" width="380" alt="Deixis draws a box in a Japanese spreadsheet"><br><sub>Box, Japanese spreadsheet</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="assets/live-drag-settings-de.gif" width="380" alt="Deixis drags a slider in German settings"><br><sub>Drag, German settings</sub></td>
+<td align="center"><img src="assets/live-notfound-email-en.gif" width="380" alt="Deixis answers not_found for a target that is not on screen"><br><sub>Absent target: Deixis answers not_found</sub></td>
+</tr>
+<tr>
+<td align="center" colspan="2"><img src="assets/fourfall-deixis-plays.gif" width="380" alt="Deixis plays Fourfall from screenshots"><br><sub>Deixis plays Fourfall from screenshots</sub></td>
+</tr>
+</table>
+
+<p align="center"><img src="assets/tasks.png" width="49%" alt="Deixis against its Holo-3.1 base on click, box, refusal and drag"> <img src="assets/languages.png" width="49%" alt="Deixis against its Holo-3.1 base on click in six languages"></p>
+
+
 Deixis is one of the strongest small open vision models for screen pointing: Deixis-4B boxes and drags better
 than any open model we tested, including models up to 32B, and refuses absent targets with far fewer false
 refusals than the one model that refuses more often. On a shared DeixisBench subset, Deixis-4B reaches 46.2% box
