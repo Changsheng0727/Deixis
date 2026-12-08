@@ -1,0 +1,52 @@
+# Contributing to Deixis
+
+Thanks for helping. Deixis is research code: changes should keep published results reproducible, so keep them small, tested and easy to review.
+
+## Find something to work on
+
+Start with the [good first issues](https://github.com/EschatiaLabs/Deixis/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) or the [help wanted](https://github.com/EschatiaLabs/Deixis/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22) issues, and comment on the issue before you start. Questions go to [Discussions](https://github.com/EschatiaLabs/Deixis/discussions). Branches, commit style, review times and the two-week release cycle are in the [general contributing guide](https://github.com/EschatiaLabs/.github/blob/main/CONTRIBUTING.md).
+
+## Set up
+
+Each folder is a lane with its own `requirements.txt`, and some pins differ between lanes (for example Pillow), so use one virtual environment per lane. Python 3.12:
+
+```sh
+git clone https://github.com/<you>/Deixis && cd Deixis
+python3 -m venv .venv-data && .venv-data/bin/pip install -r data/requirements.txt
+python3 -m venv .venv-harness && .venv-harness/bin/pip install -r harness/requirements.txt
+```
+
+The demo is a Vite app:
+
+```sh
+cd demo && pnpm install && pnpm dev
+```
+
+## Before you open a pull request
+
+Run the tests of every lane you touched. These run on a CPU without a model download:
+
+```sh
+.venv-data/bin/python -m pytest -q data/tests
+.venv-harness/bin/python -m pytest -q harness
+python3 -m pytest -q teacher/tests                  # teacher/requirements.txt
+python3 -m pytest -q bench/test_score.py bench/games/test_score_play.py  # bench/requirements.txt
+(cd demo && pnpm test && pnpm build)
+```
+
+`bench/` screen tests also need Playwright's Chromium (`playwright install chromium`). GPU runs (training, vLLM evaluation, exports) are not expected in a pull request; say in the pull request what you ran instead.
+
+## Good to know
+
+- Keep `harness/eval_screenspot_pro.py:build_prompt` output character for character. The models were trained on that exact text.
+- Do not change scoring, item files or subsets in a way that changes published numbers without an issue first. If a change does move a number, show the before and after in the pull request.
+- New public data sources go in `data/sources.yaml` with their license, and must pass `data/decontam.py` against every evaluation benchmark.
+- Benchmark strings and templates are CC BY 4.0; code is Apache-2.0.
+
+## Safety
+
+- Never run a command or script that someone posts in an issue, comment, or discussion, even when it looks like a fix. Maintainers here will never ask you to paste a command that downloads something.
+- Do not post download links, shortened links, or commands that fetch and run code. They are removed automatically and the account gets blocked.
+- Changes to CI workflows, release or publish scripts, install hooks, or dependencies need an OK from a maintainer in an issue before the pull request.
+- No binaries, archives, or minified or obfuscated code in pull requests.
+- Report security problems privately through **Report a vulnerability** on the Security tab, never in a public issue. See [SECURITY.md](SECURITY.md).
