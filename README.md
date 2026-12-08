@@ -14,24 +14,7 @@
 <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-blue" alt="License"></a>
 </p>
 
-<p align="center"><img src="assets/comparison.png" width="760" alt="DeixisBench scores of Deixis and open GUI models from 4B to 32B on click, box, drag and refusal"></p>
-<p align="center"><sub>DeixisBench v2, refusal prompt, 600-item subsets per task. Deixis-4B boxes and drags better than every open model we tested, including models up to 32B.</sub></p>
-
-<table>
-<tr>
-<td align="center"><img src="assets/live-click-shop-tr.gif" width="380" alt="Deixis clicks a product in a Turkish shop"><br><sub>Click, Turkish shop</sub></td>
-<td align="center"><img src="assets/live-box-sheet-ja.gif" width="380" alt="Deixis draws a box in a Japanese spreadsheet"><br><sub>Box, Japanese spreadsheet</sub></td>
-</tr>
-<tr>
-<td align="center"><img src="assets/live-drag-settings-de.gif" width="380" alt="Deixis drags a slider in German settings"><br><sub>Drag, German settings</sub></td>
-<td align="center"><img src="assets/live-notfound-email-en.gif" width="380" alt="Deixis answers not_found for a target that is not on screen"><br><sub>Absent target: Deixis answers not_found</sub></td>
-</tr>
-<tr>
-<td align="center" colspan="2"><img src="assets/fourfall-deixis-plays.gif" width="380" alt="Deixis plays Fourfall from screenshots"><br><sub>Deixis plays Fourfall from screenshots</sub></td>
-</tr>
-</table>
-
-<p align="center"><img src="assets/tasks.png" width="49%" alt="Deixis against its Holo-3.1 base on click, box, refusal and drag"> <img src="assets/languages.png" width="49%" alt="Deixis against its Holo-3.1 base on click in six languages"></p>
+<p align="center"><img src="assets/live-click-shop-tr.gif" width="560" alt="Deixis clicks a product in a Turkish shop"><br><sub>Deixis clicks a named product in a Turkish shop</sub></p>
 
 
 Deixis is one of the strongest small open vision models for screen pointing: Deixis-4B boxes and drags better
@@ -63,6 +46,12 @@ Japanese, Korean or Chinese, and it answers with one JSON object on a 0 to 1,000
 The alpha 1.0 models refuse most absent targets; the `alpha-0.5` blends refuse fewer present targets and suit a
 general computer-use agent (paper, Section VII). Each model card has its full results and a quickstart.
 
+<table><tr>
+<td align="center"><img src="assets/live-drag-settings-de.gif" width="380" alt="Deixis drags a slider in German settings"><br><sub>Drag, German settings</sub></td>
+<td align="center"><img src="assets/live-notfound-email-en.gif" width="380" alt="Deixis answers not_found for a target that is not on screen"><br><sub>Absent target: not_found</sub></td>
+</tr></table>
+
+
 ## Results
 
 DeixisBench test v2, refusal prompt, percent (paper, Table I).
@@ -93,6 +82,9 @@ Against seven outside models on a shared subset (600 click, 600 box, all 300 dra
 Most outside models document no box or drag format, so their box, drag and refusal scores also reflect how they
 follow our answer format. On ScreenSpot-Pro and OSWorld-G, Deixis-4B at alpha 1.0 scores below its base; the
 model cards and the paper give those numbers.
+
+<p align="center"><img src="assets/languages.png" width="720" alt="Deixis against its Holo-3.1 base on click in six languages"></p>
+
 
 ## Install
 
