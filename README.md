@@ -47,8 +47,9 @@ The alpha 1.0 models refuse most absent targets; the `alpha-0.5` blends refuse f
 general computer-use agent (paper, Section VII). Each model card has its full results and a quickstart.
 
 <table><tr>
-<td align="center"><img src="assets/live-drag-settings-de.gif" width="380" alt="Deixis drags a slider in German settings"><br><sub>Drag, German settings</sub></td>
-<td align="center"><img src="assets/live-notfound-email-en.gif" width="380" alt="Deixis answers not_found for a target that is not on screen"><br><sub>Absent target: not_found</sub></td>
+<td align="center" width="33%"><img src="assets/live-box-sheet-ja.gif" alt="Deixis draws a box in a Japanese spreadsheet"><br><sub>Box, Japanese spreadsheet</sub></td>
+<td align="center" width="33%"><img src="assets/live-drag-settings-de.gif" alt="Deixis drags a slider in German settings"><br><sub>Drag, German settings</sub></td>
+<td align="center" width="33%"><img src="assets/live-notfound-email-en.gif" alt="Deixis answers not_found for a target that is not on screen"><br><sub>Absent target: not_found</sub></td>
 </tr></table>
 
 
@@ -82,6 +83,8 @@ Against seven outside models on a shared subset (600 click, 600 box, all 300 dra
 Most outside models document no box or drag format, so their box, drag and refusal scores also reflect how they
 follow our answer format. On ScreenSpot-Pro and OSWorld-G, Deixis-4B at alpha 1.0 scores below its base; the
 model cards and the paper give those numbers.
+
+<p align="center"><img src="assets/tasks.png" width="720" alt="Deixis against its Holo-3.1 base on click, box, refusal and drag"></p>
 
 <p align="center"><img src="assets/languages.png" width="720" alt="Deixis against its Holo-3.1 base on click in six languages"></p>
 
