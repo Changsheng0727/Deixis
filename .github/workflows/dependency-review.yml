@@ -1,0 +1,12 @@
+name: Dependency review
+
+on:
+  pull_request:
+
+permissions: {}
+
+jobs:
+  dependency-review:
+    permissions:
+      contents: read
+    uses: mertkayacs/.github/.github/workflows/dependency-review.yml@a5eadf9026ec912cb0e6f04b280f800c058ba551 # v2
