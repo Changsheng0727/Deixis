@@ -1,5 +1,4 @@
-<!-- Logo slot: add assets/deixis-logo.svg and replace this comment with
-<p align="center"><img src="assets/deixis-logo.svg" alt="Deixis" width="120"></p> -->
+<p align="center"><img src="assets/deixis-logo.svg" alt="Deixis" width="96"></p>
 
 <h1 align="center">Deixis</h1>
 
@@ -12,6 +11,8 @@
 <a href="https://huggingface.co/eschatialabs/Deixis-4B"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Models-Deixis-ff9d00" alt="Models"></a>
 <a href="https://huggingface.co/datasets/eschatialabs/DeixisBench"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Benchmark-DeixisBench-ff9d00" alt="Benchmark"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-blue" alt="License"></a>
+<a href="https://github.com/EschatiaLabs/Deixis/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/EschatiaLabs/Deixis/ci.yml?branch=main&label=CI" alt="CI"></a>
+<a href="https://scorecard.dev/viewer/?uri=github.com/EschatiaLabs/Deixis"><img src="https://api.scorecard.dev/projects/github.com/EschatiaLabs/Deixis/badge" alt="OpenSSF Scorecard"></a>
 </p>
 
 <p align="center"><img src="assets/live-click-shop-tr.gif" width="560" alt="Deixis clicks a product in a Turkish shop"><br><sub>Deixis clicks a named product in a Turkish shop</sub></p>
@@ -21,8 +22,8 @@ Deixis is one of the strongest small open vision models for screen pointing: Dei
 than any open model we tested, including models up to 32B, and refuses absent targets with far fewer false
 refusals than the one model that refuses more often. On a shared DeixisBench subset, Deixis-4B reaches 46.2% box
 IoU50 and 37.0% drag accuracy, the highest of nine models, and refuses 70.6% of absent targets with 4.3% false
-refusals; Qwen3-VL-4B refuses 73.9% with 34.2% false refusals ([comparison](#results)). Two UI-Venus-1.5 models
-click more accurately.
+refusals; Qwen3-VL-4B refuses 73.9% with 34.2% false refusals ([comparison](#results)). Four larger models click more
+accurately on that subset: Holo2-8B, UI-Venus-1.5-8B, UI-Venus-1.5-30B-A3B and GUI-Owl-1.5-32B.
 
 Deixis is a complete open-source solution: weights, code and training recipe under Apache-2.0 and the benchmark under CC BY 4.0, small enough to run on one consumer GPU; the 0.8B model is built to run in the browser. Give it a screenshot and an instruction in English, Turkish, German,
 Japanese, Korean or Chinese, and it answers with one JSON object on a 0 to 1,000 grid:
@@ -104,6 +105,12 @@ newer than the T4 (our runs used L4 and A100).
 
 ## Quickstart
 
+Install `torch` and the transformers build the harness pins, then run:
+
+```bash
+pip install torch transformers==5.26.0 flash-linear-attention==0.6.1
+```
+
 ```python
 import torch
 from transformers import AutoModelForMultimodalLM, AutoProcessor
@@ -180,6 +187,12 @@ The Games models start from the `alpha-0.5` blend with `--mix train/mix.games-sf
 | `builds/` | GGUF, MLX and ONNX export scripts and parity checks |
 | `demo/` | the web demo and its Gradio model server |
 
+## Contributing
+
+Issues and pull requests are welcome, especially new languages, new screen generators for DeixisBench and reproduction reports. Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
+
+New here? Pick an issue labelled [good first issue](https://github.com/EschatiaLabs/Deixis/labels/good%20first%20issue) or [help wanted](https://github.com/EschatiaLabs/Deixis/labels/help%20wanted).
+
 ## Citation
 
 ```bibtex
@@ -205,3 +218,5 @@ fonts are under the SIL Open Font License (`bench/apps/fonts/LICENSE`), and the 
 
 - [Mert Kaya](https://mertkayacs.com), [Eschatia Labs](https://eschatialabs.com), lead researcher
 - [Berk Demirci](https://demirciberk.com), TED University
+
+**More from [Mert Kaya](https://mertkayacs.com/?utm_source=github&utm_medium=readme&utm_campaign=deixis-repo&utm_content=more-from) and [Eschatia Labs](https://eschatialabs.com/?utm_source=github&utm_medium=readme&utm_campaign=deixis-repo&utm_content=more-from):** [ReevesAgents](https://github.com/mertkayacs/reevesagents), [xdfdet](https://github.com/mertkayacs/xdfdet), [postkitty](https://github.com/mertkayacs/postkitty), [Ultra Mod](https://github.com/mertkayacs/ultramod), [JevAlt](https://github.com/mertkayacs/jevalt).
