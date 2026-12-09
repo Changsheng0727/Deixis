@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from parity import compare_files
+from parity import compare_files, load_records, point
 
 
 def write_jsonl(path: Path, records: list[dict]) -> None:
@@ -90,3 +90,12 @@ def test_compare_rejects_duplicate_ids(tmp_path: Path) -> None:
 
     with pytest.raises(ValueError, match="duplicate id"):
         compare_files(bf16_path, quantized_path)
+
+
+def test_load_records_reports_file_and_line_for_malformed_json(tmp_path: Path) -> None:
+    path = tmp_path / "bad.jsonl"
+    path.write_text('{"id":\n')
+
+with pytest.raises(ValueError, match="bad.jsonl:1"):
+    load_records(path)
+    
