@@ -43,6 +43,8 @@ Japanese, Korean or Chinese, and it answers with one JSON object on a 0 to 1,000
 | [Deixis-4B](https://huggingface.co/eschatialabs/Deixis-4B) | Holo-3.1-4B | app screens; `alpha-0.5` branch holds the blend |
 | [Deixis-0.8B-Games](https://huggingface.co/eschatialabs/Deixis-0.8B-Games) | Deixis-0.8B/0.5 | board games plus app screens |
 | [Deixis-4B-Games](https://huggingface.co/eschatialabs/Deixis-4B-Games) | Deixis-4B/0.5 | board games plus app screens |
+| [Deixis-0.8B-GGUF](https://huggingface.co/eschatialabs/Deixis-0.8B-GGUF) | Deixis-0.8B | llama.cpp on CPUs and small devices, 512 MB to 1.5 GB |
+| [Deixis-4B-GGUF](https://huggingface.co/eschatialabs/Deixis-4B-GGUF) | Deixis-4B | llama.cpp, 2.3 GB to 8.4 GB |
 
 The alpha 1.0 models refuse most absent targets; the `alpha-0.5` blends refuse fewer present targets and suit a
 general computer-use agent (paper, Section VII). Each model card has its full results and a quickstart.
