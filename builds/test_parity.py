@@ -90,3 +90,19 @@ def test_compare_rejects_duplicate_ids(tmp_path: Path) -> None:
 
     with pytest.raises(ValueError, match="duplicate id"):
         compare_files(bf16_path, quantized_path)
+
+
+def test_compare_rejects_boolean_coordinates(tmp_path: Path) -> None:
+        bf16_path = tmp_path / "bf16.jsonl"
+        quantized_path = tmp_path / "quantized.jsonl"
+        write_jsonl(
+            bf16_path,
+            [{"id": "a", "correct": True, "prediction_normalized": [True, 0]}],
+        )
+        write_jsonl(
+            quantized_path,
+            [{"id": "a", "correct": True, "prediction_normalized": [0, 0]}],
+        )
+
+    with pytest.raises(ValueError, match="prediction_normalized must contain numbers"):
+                compare_files(bf16_path, quantized_path)
