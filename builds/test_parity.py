@@ -115,5 +115,5 @@ def test_load_records_reports_file_and_line_for_malformed_json(tmp_path: Path) -
     path = tmp_path / "bad.jsonl"
     path.write_text('{"id":\n')
 
-with pytest.raises(ValueError, match="bad.jsonl:1"):
-    load_records(path)
+    with pytest.raises(ValueError, match="bad.jsonl:1"):
+        load_records(path)
