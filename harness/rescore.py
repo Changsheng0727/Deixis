@@ -1,12 +1,12 @@
-#!/usr/bin/env python3
 """Recompute exact, near-miss and refusal metrics from an existing predictions JSONL."""
 
 from __future__ import annotations
 
 import argparse
 import json
+from collections.abc import Sequence
 from pathlib import Path
-from typing import Any, Sequence
+from typing import Any
 
 from eval_screenspot_pro import (
     load_existing_results,

@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Rescore an existing predictions out.jsonl on the dxb2-baseline subset (no GPU).
 
 Keeps the records whose ids are in subsets/dxb2-baseline.jsonl and reports the accuracy per
@@ -13,8 +12,9 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from collections.abc import Sequence
 from pathlib import Path
-from typing import Any, Sequence
+from typing import Any
 
 from eval_screenspot_pro import (
     accuracy_block,

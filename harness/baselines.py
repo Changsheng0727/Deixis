@@ -16,8 +16,9 @@ from __future__ import annotations
 import json
 import math
 import re
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
-from typing import Any, Callable, Sequence
+from typing import Any
 
 NOT_FOUND = "not_found"
 
@@ -118,13 +119,13 @@ def _grid_point(x: float, y: float) -> tuple[int, int] | None:
     """Validate a point already in the 0-1000 space."""
     if not (0 <= x <= 1000 and 0 <= y <= 1000):
         return None
-    return (int(round(x)), int(round(y)))
+    return (round(x), round(y))
 
 
 def _grid_box(box: Sequence[float]) -> tuple[int, int, int, int] | None:
     if len(box) != 4 or not all(0 <= float(edge) <= 1000 for edge in box):
         return None
-    return tuple(int(round(float(edge))) for edge in box)
+    return tuple(round(float(edge)) for edge in box)
 
 
 def _resized_point(

@@ -10,10 +10,8 @@ import json
 from pathlib import Path
 from types import SimpleNamespace
 
-import pytest
-from PIL import Image
-
 import eval_screenspot_pro
+import pytest
 from eval_screenspot_pro import (
     BOX_REFUSAL_SCHEMA,
     BOX_SCHEMA,
@@ -34,6 +32,7 @@ from eval_screenspot_pro import (
     parse_task_answer,
     subset_examples,
 )
+from PIL import Image
 
 
 def schema_accepts(schema, value) -> bool:
@@ -66,8 +65,7 @@ def schema_accepts(schema, value) -> bool:
     if expected == "integer":
         return (
             type(value) is int
-            and schema.get("minimum", value) <= value
-            and value <= schema.get("maximum", value)
+            and schema.get("minimum", value) <= value <= schema.get("maximum", value)
         )
     if expected == "boolean":
         return type(value) is bool
