@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Score a Holo model on ScreenSpot-Pro, OSWorld-G, or VenusBench-GD."""
 
 from __future__ import annotations
@@ -18,8 +17,9 @@ import sys
 import tempfile
 import threading
 import time
+from collections.abc import Iterable, Sequence
 from pathlib import Path, PurePosixPath
-from typing import Any, Iterable, Sequence
+from typing import Any
 
 try:
     import baselines
@@ -788,7 +788,9 @@ def load_screenspot_examples() -> list[dict[str, Any]]:
         with annotation_file.open(encoding="utf-8") as source:
             rows = json.load(source)
         if not isinstance(rows, list):
-            raise ValueError(f"Expected a list in {annotation_file.name}.")
+            # Keep ValueError: malformed annotation files raise ValueError here,
+            # and changing the type would change the error shape for callers.
+            raise ValueError(f"Expected a list in {annotation_file.name}.")  # noqa: TRY004
         examples.extend(rows)
     return examples
 
@@ -1385,16 +1387,17 @@ def load_existing_results(
                     break
                 raise
             if not isinstance(record, dict):
-                raise ValueError(
+                # Keep ValueError: malformed JSONL rows raise ValueError here,
+                # and changing the type would change the error shape for callers.
+                raise ValueError(  # noqa: TRY004
                     f"Expected a JSON object on line {line_number} of {jsonl_path}."
                 )
             records.append(record)
             valid_length += len(line)
-        if lines and not lines[-1].endswith(b"\n"):
-            if not discarded_partial_line and repair:
-                source.seek(0, os.SEEK_END)
-                source.write(b"\n")
-                source.flush()
+        if lines and not lines[-1].endswith(b"\n") and not discarded_partial_line and repair:
+            source.seek(0, os.SEEK_END)
+            source.write(b"\n")
+            source.flush()
     return records
 
 

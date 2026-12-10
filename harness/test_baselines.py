@@ -6,13 +6,11 @@ prompts to the exact strings the harness produced before the adapters existed.
 """
 
 import json
-from pathlib import Path
 from types import SimpleNamespace
-
-import pytest
 
 import baselines
 import eval_screenspot_pro
+import pytest
 from baselines import NOT_FOUND, REFUSAL_LINE, adapter_for_model
 from eval_screenspot_pro import build_messages, build_prompt, make_record
 

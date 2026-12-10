@@ -5,10 +5,8 @@ import types
 from pathlib import Path
 from types import SimpleNamespace
 
-import pytest
-from PIL import Image
-
 import eval_screenspot_pro
+import pytest
 import rescore
 from eval_screenspot_pro import (
     GROUNDING_SCHEMA,
@@ -42,6 +40,7 @@ from eval_screenspot_pro import (
     zoom_box,
     zoom_fields,
 )
+from PIL import Image
 
 
 def test_parse_json_point():

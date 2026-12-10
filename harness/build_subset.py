@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Build subsets/dxb2-baseline.jsonl: the fixed DeixisBench test v2 subset for outside models.
 
 Per language (de, en, ja, ko, tr, zh): 100 click and 100 box items drawn from items-all.jsonl,

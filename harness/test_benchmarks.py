@@ -9,10 +9,9 @@ import json
 from collections import Counter
 from pathlib import Path
 
+import eval_screenspot_pro as harness
 import pytest
 from PIL import Image
-
-import eval_screenspot_pro as harness
 
 CACHE = Path(__file__).parent / ".cache"
 
