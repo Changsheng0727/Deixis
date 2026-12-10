@@ -20,7 +20,9 @@ def load_records(path: Path) -> dict[str, dict[str, Any]]:
             if item_id in records:
                 raise ValueError(f"{path}:{line_number}: duplicate id {item_id!r}")
             if not isinstance(record.get("correct"), bool):
-                raise ValueError(f"{path}:{line_number}: correct must be a boolean")
+                # Keep ValueError: every validation error in load_records is a
+                # ValueError by design, and #21 requires keeping their shape.
+                raise ValueError(f"{path}:{line_number}: correct must be a boolean")  # noqa: TRY004
             records[item_id] = record
     if not records:
         raise ValueError(f"{path}: no records")
@@ -59,8 +61,8 @@ def compare(
     bf16_hits = sum(record["correct"] for record in bf16_records.values())
     quantized_hits = sum(record["correct"] for record in quantized_records.values())
     distances = []
-    for item_id in bf16_records:
-        bf16_point = point(bf16_records[item_id])
+    for item_id, bf16_record in bf16_records.items():
+        bf16_point = point(bf16_record)
         quantized_point = point(quantized_records[item_id])
         if bf16_point is not None and quantized_point is not None:
             distances.append(math.dist(bf16_point, quantized_point))

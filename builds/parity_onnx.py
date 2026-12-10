@@ -27,12 +27,18 @@ import argparse
 import json
 import resource
 import types
+from collections.abc import Callable
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
 import numpy as np
-
-from parity_harness import load_harness, report, score_record, select_examples, write_jsonl
+from parity_harness import (
+    load_harness,
+    report,
+    score_record,
+    select_examples,
+    write_jsonl,
+)
 
 GRAPH_NAMES = {
     "decoder": "decoder_model_merged",

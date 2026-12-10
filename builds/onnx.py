@@ -26,7 +26,6 @@ import sys
 import tempfile
 from pathlib import Path
 
-
 COMPONENTS = {
     "decoder": "decoder_model_merged",
     "embedding": "embed_tokens",

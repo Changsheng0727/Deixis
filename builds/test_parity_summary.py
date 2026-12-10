@@ -2,7 +2,6 @@ import json
 from pathlib import Path
 
 import pytest
-
 from parity_summary import parse_variant_flags, summarize
 
 

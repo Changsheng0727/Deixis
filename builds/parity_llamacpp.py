@@ -17,7 +17,13 @@ import urllib.request
 from pathlib import Path
 from typing import Any
 
-from parity_harness import load_harness, report, score_record, select_examples, write_jsonl
+from parity_harness import (
+    load_harness,
+    report,
+    score_record,
+    select_examples,
+    write_jsonl,
+)
 
 
 def build_chat_request(
