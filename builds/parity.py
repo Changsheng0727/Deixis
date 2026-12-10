@@ -13,7 +13,10 @@ def load_records(path: Path) -> dict[str, dict[str, Any]]:
         for line_number, line in enumerate(handle, start=1):
             if not line.strip():
                 continue
-            record = json.loads(line)
+            try:
+                record = json.loads(line)
+            except json.JSONDecodeError as exc:
+                raise ValueError(f"{path}:{line_number}: invalid JSON: {exc}") from exc
             if not isinstance(record, dict) or "id" not in record:
                 raise ValueError(f"{path}:{line_number}: expected an object with an id")
             item_id = str(record["id"])
