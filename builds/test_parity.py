@@ -3,7 +3,6 @@ import math
 from pathlib import Path
 
 import pytest
-
 from parity import compare_files, load_records, point
 
 

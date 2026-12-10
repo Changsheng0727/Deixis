@@ -2,7 +2,6 @@ import json
 from pathlib import Path
 
 import pytest
-
 from parity_items import reference_rows, select_ids
 
 SUBSET = Path(__file__).parent.parent / "harness" / "subsets" / "sspro_400.json"

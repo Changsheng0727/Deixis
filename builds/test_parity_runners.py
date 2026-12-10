@@ -1,12 +1,10 @@
-import json
 import sys
 import types
 from pathlib import Path
 
 import numpy as np
-import pytest
-
 import parity_bf16
+import pytest
 from parity_harness import load_harness, score_record
 from parity_llamacpp import build_chat_request, extract_answer
 from parity_onnx import (
